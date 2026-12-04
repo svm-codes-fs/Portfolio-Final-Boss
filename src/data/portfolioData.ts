@@ -12,8 +12,8 @@ export const PERSONAL_INFO = {
   status: 'AVAILABLE FOR INTERNSHIPS & ROLES',
   batch: '2028',
   academicInstitution: 'Thapar Institute of Engineering & Technology',
-  resumeUrl: 'https://drive.google.com/file/d/17FkdiL9x_pb5hu2234tstvEQKvNukJUW/view?usp=drive_link',
-  resumeDownloadUrl: 'https://drive.google.com/uc?export=download&id=17FkdiL9x_pb5hu2234tstvEQKvNukJUW',
+  resumeUrl: 'https://drive.google.com/file/d/1GyRddfBDi_IVKZYXZAA0RAliM8F8oW56/view?usp=sharing',
+  resumeDownloadUrl: 'https://drive.google.com/uc?export=download&id=1GyRddfBDi_IVKZYXZAA0RAliM8F8oW56',
   statement: 'I LIKE TURNING MESSY PROBLEMS INTO SOFTWARE THAT ACTUALLY WORKS.',
   bio: "I'm Shivam Raj, a Computer Engineering undergraduate at Thapar Institute of Engineering and Technology (Batch of 2028). I'm backend-focused: I build and measure production-style systems — multi-tenant Flask/PostgreSQL APIs, query tuning, background workers and real-time pipelines — and I've also shipped Android features in an industry internship.",
 };
