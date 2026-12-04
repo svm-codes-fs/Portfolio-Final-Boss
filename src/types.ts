@@ -16,7 +16,7 @@ export interface Project {
   metrics: { label: string; value: string }[];
   githubUrl?: string;
   liveUrl?: string;
-  visualType: 'placeiq' | 'alerta' | 'kyc';
+  visualType: 'placeiq' | 'alerta' | 'kyc' | 'loanlens' | 'presentplus';
 }
 
 export interface Experience {

@@ -1,8 +1,8 @@
 import React from 'react';
-import { Gauge, Eye, Bell, Server } from 'lucide-react';
+import { Gauge, Eye, Bell, Server, Database, Users } from 'lucide-react';
 
 interface ProjectMockupVisualProps {
-  type: 'placeiq' | 'alerta' | 'kyc';
+  type: 'placeiq' | 'alerta' | 'kyc' | 'loanlens' | 'presentplus';
 }
 
 // Every number shown here is a real, measured or configured value from the project's repo.
@@ -116,6 +116,57 @@ export const ProjectMockupVisual: React.FC<ProjectMockupVisualProps> = ({ type }
           <div className="p-2 rounded bg-[#1A1A1A] border border-[#262626] text-[#A0A0A0]">
             <Eye className="w-3 h-3 inline mr-1 text-[#C8FF00]" /> Auto night mode (CLAHE)
           </div>
+        </div>
+      </Frame>
+    );
+  }
+
+  if (type === 'loanlens') {
+    const inputs = ['Income', 'Education', 'Employment', 'Loan amount', 'Loan term', 'Marital status', 'Property area', 'Credit history'];
+    const steps = ['Clean & fill missing', 'Encode categories', 'Logistic Regression', 'Approve / Reject'];
+    return (
+      <Frame title="LOANLENS // ML_PIPELINE" badge="FLASK + SCIKIT-LEARN" footerLeft="LR VS RANDOM FOREST COMPARED" footerRight="LIVE DEMO ON VERCEL">
+        <div className="flex items-center gap-1.5 text-[10px] text-[#A0A0A0] font-mono-code uppercase tracking-wider pb-2 border-b border-[#222222]">
+          <Database className="w-3.5 h-3.5 text-[#C8FF00]" /> Applicant inputs
+        </div>
+        <div className="flex flex-wrap gap-1.5 font-mono-code">
+          {inputs.map((i) => (
+            <span key={i} className="px-2 py-0.5 rounded bg-[#1A1A1A] border border-[#262626] text-[10px] text-[#F5F5F0]">
+              {i}
+            </span>
+          ))}
+        </div>
+        <div className="space-y-1.5 font-mono-code text-[11px] pt-1">
+          {steps.map((step, idx) => (
+            <div key={step} className="flex items-center gap-2 p-2 rounded bg-[#1A1A1A] border border-[#262626]">
+              <span className="text-[10px] font-bold text-[#C8FF00] w-5">{String(idx + 1).padStart(2, '0')}</span>
+              <span className={idx === steps.length - 1 ? 'text-[#C8FF00]' : 'text-[#F5F5F0]'}>{step}</span>
+            </div>
+          ))}
+        </div>
+      </Frame>
+    );
+  }
+
+  if (type === 'presentplus') {
+    const roles = [
+      { role: 'STUDENT', does: 'Attendance, timetable, leave requests' },
+      { role: 'TEACHER', does: 'Take attendance, approve leave' },
+      { role: 'HOD', does: 'Department records & approvals' },
+      { role: 'ADMIN', does: 'Admin dashboard & notifications' },
+    ];
+    return (
+      <Frame title="PRESENTPLUS // ANDROID" badge="JAVA + FIREBASE" footerLeft="TEAM OF 3 · DIPLOMA CAPSTONE" footerRight="2ND PLACE · DISTRICT HACKATHON">
+        <div className="flex items-center gap-1.5 text-[10px] text-[#A0A0A0] font-mono-code uppercase tracking-wider pb-2 border-b border-[#222222]">
+          <Users className="w-3.5 h-3.5 text-[#C8FF00]" /> One dashboard per role
+        </div>
+        <div className="space-y-1.5 font-mono-code text-xs">
+          {roles.map((r) => (
+            <div key={r.role} className="flex items-center justify-between p-2 rounded bg-[#1A1A1A] border border-[#262626]">
+              <span className="text-[10px] font-bold text-[#C8FF00] w-16">{r.role}</span>
+              <span className="text-[#F5F5F0] text-[11px] text-right">{r.does}</span>
+            </div>
+          ))}
         </div>
       </Frame>
     );

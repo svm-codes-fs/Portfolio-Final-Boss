@@ -103,6 +103,63 @@ export const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/svm-codes-fs/kyc-portal',
     liveUrl: 'https://github.com/svm-codes-fs/kyc-portal',
     visualType: 'kyc'
+  },
+  {
+    id: 'loanlens',
+    number: '04',
+    title: 'LOANLENS',
+    subtitle: 'Loan Approval Prediction System',
+    tagline: 'End-to-end machine-learning workflow served as a live web app.',
+    description: 'Built an end-to-end ML workflow on applicant data — cleaning, missing-value handling, categorical encoding and model training — and served the trained model through a Flask web app that returns a prediction in real time.',
+    category: 'Machine Learning & Web',
+    year: '2024',
+    tags: ['Python', 'Pandas', 'scikit-learn', 'Flask', 'HTML / CSS'],
+    role: 'Developer',
+    highlights: [
+      'Prepared applicant data (income, education, employment, loan amount and term, marital status, property area, credit history): handled missing values and encoded categorical features',
+      'Trained a Logistic Regression classifier and compared it against a Random Forest, evaluating accuracy, precision, recall, F1 and ROC-AUC',
+      'Served the pickled model through a Flask app with an HTML/CSS form for real-time predictions, deployed on Vercel'
+    ],
+    architectureOverview: 'HTML/CSS form → Flask route → preprocessing (same encoding as training) → pickled scikit-learn Logistic Regression → approve / reject prediction.',
+    metrics: [
+      { label: 'Model', value: 'Logistic Reg.' },
+      { label: 'Compared With', value: 'Random Forest' },
+      { label: 'Serving', value: 'Flask' },
+      { label: 'Demo', value: 'Live' }
+    ],
+    githubUrl: 'https://github.com/svm-codes-fs/LoanLens',
+    liveUrl: 'https://loan-lens-black.vercel.app/',
+    visualType: 'loanlens'
+  },
+  {
+    id: 'presentplus',
+    number: '05',
+    title: 'PRESENT PLUS',
+    subtitle: 'Student Attendance Management App (Android)',
+    tagline: 'Role-based Android app that moved a college’s paper attendance onto phones.',
+    description: 'Diploma capstone built by a team of three that I led. Students, teachers, HODs and admins each log in to their own dashboard to take or view attendance, handle leave requests, check timetables and send announcements. Won 2nd place at a district-level hackathon.',
+    category: 'Diploma Capstone (Team of 3)',
+    year: '2024',
+    tags: ['Java', 'Android SDK', 'Firebase Auth', 'Cloud Firestore', 'Firebase Storage'],
+    role: 'Team Lead',
+    featuredAward: '2ND PLACE — DISTRICT LEVEL HACKATHON',
+    featuredAwardYear: '2024',
+    highlights: [
+      'Led a 3-person team building a role-based Android app (student, teacher, HOD, admin), each with its own dashboard',
+      'Covered daily attendance, attendance records, leave applications and approvals, timetables, academic calendar and announcements, organised by department and year',
+      'Used Firebase Authentication for sign-in and Cloud Firestore and Firebase Storage for app data',
+      'Won 2nd place at a district-level, multi-college hackathon'
+    ],
+    architectureOverview: 'Android app in Java (Activities per role and feature) → Firebase Authentication → Cloud Firestore + Firebase Storage.',
+    metrics: [
+      { label: 'Roles', value: '4' },
+      { label: 'Hackathon', value: '2nd Place' },
+      { label: 'Team Size', value: '3' },
+      { label: 'Backend', value: 'Firebase' }
+    ],
+    githubUrl: 'https://github.com/svm-codes-fs/svm-codes-fs-PresentPlus',
+    liveUrl: 'https://github.com/svm-codes-fs/svm-codes-fs-PresentPlus',
+    visualType: 'presentplus'
   }
 ];
 
@@ -132,7 +189,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     context: 'MULTI-COLLEGE COMPETITIVE ENGINEERING HACKATHON',
     subcontext: 'PRESENTPLUS — ANDROID ATTENDANCE MANAGEMENT SYSTEM',
     year: '2024',
-    description: '2nd place at a district-level, multi-college hackathon with PresentPlus — an Android attendance app (Java, SQLite) built by a 3-person team I led, replacing paper attendance for 200+ student records.',
+    description: '2nd place at a district-level, multi-college hackathon with PresentPlus — a role-based Android attendance app (Java, Firebase) built by a 3-person team I led.',
     tags: ['Hackathon', 'Android', '2nd Place', 'Rapid Prototyping']
   },
   {
@@ -174,7 +231,7 @@ export const EDUCATIONS: Education[] = [
     institution: 'Bajaj Chandrapur Polytechnic',
     location: 'India',
     status: 'Completed',
-    details: 'Comprehensive foundations in Programming, Object-Oriented Design, Database Management, and Mobile Application Development. Capstone: PresentPlus.'
+    details: 'Foundations in programming, object-oriented design, databases and mobile app development. Capstone: PresentPlus.'
   }
 ];
 

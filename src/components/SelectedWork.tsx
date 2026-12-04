@@ -39,7 +39,7 @@ export const SelectedWork: React.FC = () => {
             MY PROJECTS
           </h2>
           <p className="font-mono-code text-xs sm:text-sm text-[#9CA3AF] uppercase tracking-[0.2em] leading-relaxed max-w-2xl text-center">
-            A MULTI-TENANT BACKEND, A REAL-TIME COMPUTER-VISION PIPELINE AND A JAVA REST API — WITH THE NUMBERS I MEASURED.
+            FROM A MULTI-TENANT BACKEND AND A REAL-TIME VISION PIPELINE TO ML AND ANDROID — WHAT I BUILT AND WHAT I MEASURED.
           </p>
         </div>
 
