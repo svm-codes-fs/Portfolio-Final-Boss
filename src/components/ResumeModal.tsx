@@ -119,7 +119,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               // PROFESSIONAL SUMMARY
             </h2>
             <p className="text-xs sm:text-sm text-[#A0A0A0] leading-relaxed">
-              Computer Engineering undergraduate at Thapar Institute of Engineering and Technology with hands-on experience building Android applications, backend systems, REST APIs, and machine learning solutions. Strong foundation in Data Structures and Algorithms, Object-Oriented Programming, and software engineering principles, with experience in Java, C++, Python, SQL, Flask, Git, and Android development. Proven ability to design, debug, and deliver software through team-based projects and real-world development experience.
+              Backend-focused Computer Engineering student (B.E., May 2028) who builds and measures production-style systems: multi-tenant Flask/PostgreSQL APIs, query tuning, background workers and real-time pipelines. Seeking a Summer 2027 SDE internship.
             </p>
           </div>
 
@@ -131,27 +131,19 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono-code">
               <div className="p-3 rounded bg-[#141414] border border-[#222222]">
                 <span className="text-[#A0A0A0] block text-[10px]">LANGUAGES</span>
-                <span className="text-[#F5F5F0] font-semibold">Java, C++, Python, SQL</span>
+                <span className="text-[#F5F5F0] font-semibold">Java, Python, C++, SQL, JavaScript, TypeScript</span>
               </div>
               <div className="p-3 rounded bg-[#141414] border border-[#222222]">
-                <span className="text-[#A0A0A0] block text-[10px]">SOFTWARE ENGINEERING</span>
-                <span className="text-[#F5F5F0] font-semibold">DSA, Algorithm Design, OOP, SOLID Principles, MVC Architecture, Multithreading, Debugging, Agile Collaboration</span>
+                <span className="text-[#A0A0A0] block text-[10px]">BACKEND &amp; DATA</span>
+                <span className="text-[#F5F5F0] font-semibold">Spring Boot, Spring Data JPA, Flask, REST API design, PostgreSQL (schema design, indexing, query tuning), pgvector, Redis, Celery, SQLite</span>
               </div>
               <div className="p-3 rounded bg-[#141414] border border-[#222222]">
-                <span className="text-[#A0A0A0] block text-[10px]">BACKEND & APIs</span>
-                <span className="text-[#F5F5F0] font-semibold">Flask, RESTful API Design & Integration, SQLite, Database Design, Server-Side Logic</span>
+                <span className="text-[#A0A0A0] block text-[10px]">ENGINEERING</span>
+                <span className="text-[#F5F5F0] font-semibold">Data structures &amp; algorithms, OOP, multithreading, pytest, Locust, Git, GitHub Actions (CI/CD), Docker</span>
               </div>
               <div className="p-3 rounded bg-[#141414] border border-[#222222]">
-                <span className="text-[#A0A0A0] block text-[10px]">ANDROID</span>
-                <span className="text-[#F5F5F0] font-semibold">Android SDK, XML, Activities, Intents, Android Studio, Offline Storage</span>
-              </div>
-              <div className="p-3 rounded bg-[#141414] border border-[#222222]">
-                <span className="text-[#A0A0A0] block text-[10px]">ML & DATA</span>
-                <span className="text-[#F5F5F0] font-semibold">scikit-learn, Predictive Modeling, Explainable AI (XAI), Agentic AI, Feature Engineering, Risk Modeling</span>
-              </div>
-              <div className="p-3 rounded bg-[#141414] border border-[#222222]">
-                <span className="text-[#A0A0A0] block text-[10px]">TOOLS</span>
-                <span className="text-[#F5F5F0] font-semibold">Git, GitHub, VS Code, Jupyter Notebook, AWS; learning Spring Boot, System Design</span>
+                <span className="text-[#A0A0A0] block text-[10px]">OTHER</span>
+                <span className="text-[#F5F5F0] font-semibold">Android SDK, Angular, React, OpenCV, TensorFlow/Keras, LLM APIs (Claude), AWS (foundational)</span>
               </div>
             </div>
           </div>
@@ -238,7 +230,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               </h2>
               <div className="space-y-3 font-mono-code text-xs">
                 <div className="border-l-2 border-[#C8FF00] pl-3">
-                  <div className="font-bold text-[#F5F5F0]">Oracle Certified Associate — Agentic AI</div>
+                  <div className="font-bold text-[#F5F5F0]">Oracle Certified Foundations Associate — Agentic AI</div>
                   <div className="text-[#A0A0A0]">Credential ID: 330498011AAI26OFA · Aug 2026</div>
                 </div>
                 <div className="border-l-2 border-[#C8FF00] pl-3">

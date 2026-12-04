@@ -125,7 +125,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
               Have an interesting project, internship opportunity, or technical problem worth solving?
             </p>
             <p className="text-sm sm:text-base text-[#A0A0A0] leading-relaxed">
-              I am actively seeking software engineering internships and collaborative technical roles where I can contribute high-impact code across Android, full-stack systems, backend engineering, or machine learning pipelines.
+              I am actively seeking software engineering internships and collaborative technical roles where I can contribute to backend, data and full-stack engineering.
             </p>
 
             {/* Quick Email Copy Chip */}

@@ -32,10 +32,10 @@ export const AboutSection: React.FC = () => {
               {PERSONAL_INFO.bio}
             </p>
             <p>
-              My engineering approach prioritizes <strong className="text-[#F5F5F0] font-semibold">deterministic logic, offline reliability, and transparent intelligence</strong>. Whether building native Android apps that maintain 100% data integrity without network access, architecting Explainable AI models that demystify algorithmic decisions, or crafting responsive full-stack portals, I focus on what creates real, tangible leverage for users.
+              I care about <strong className="text-[#F5F5F0] font-semibold">measuring before claiming</strong>. In PlaceIQ I profiled queries with EXPLAIN ANALYZE, kept indexes only where they changed the plan, dropped one that measured badly, and load-tested before calling anything fast.
             </p>
             <p>
-              Currently pursuing a Bachelor of Engineering in Computer Engineering at <span className="text-[#F5F5F0]">Thapar Institute of Engineering and Technology</span> (Patiala), building upon a rigorous 3-year Polytechnic diploma where I led award-winning hackathon teams and engineered production features during industry internships.
+              Currently pursuing a Bachelor of Engineering in Computer Engineering at <span className="text-[#F5F5F0]">Thapar Institute of Engineering and Technology</span> (Patiala), after a 3-year Polytechnic diploma in Computer Engineering, where I led a 3-person team to 2nd place at a district-level hackathon and shipped Android features during an industry internship.
             </p>
 
             {/* Oracle Certification Verification Pill */}
@@ -46,7 +46,7 @@ export const AboutSection: React.FC = () => {
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
                   <span className="font-mono-code text-xs font-semibold text-[#F5F5F0] uppercase tracking-wider">
-                    ORACLE CERTIFIED ASSOCIATE — AGENTIC AI
+                    ORACLE CERTIFIED FOUNDATIONS ASSOCIATE — AGENTIC AI
                   </span>
                   <span className="font-mono-code text-[10px] text-[#C8FF00] px-1.5 py-0.5 rounded bg-[#C8FF00]/15">
                     2026
@@ -70,10 +70,10 @@ export const AboutSection: React.FC = () => {
                 {[
                   { label: 'LOCATION', value: 'PATIALA, INDIA', tag: 'ON-SITE & REMOTE' },
                   { label: 'ACADEMIC', value: 'B.E. COMPUTER ENG.', tag: 'THAPAR INSTITUTE' },
-                  { label: 'CORE SPECIALTY', value: 'ANDROID & NATIVE JAVA', tag: 'OFFLINE ARCHITECTURE' },
-                  { label: 'WEB ENGINEERING', value: 'FULL STACK (REACT & NODE)', tag: 'TYPE-SAFE' },
-                  { label: 'INTELLIGENCE', value: 'AI / ML & XAI', tag: 'EXPLAINABLE SYSTEMS' },
-                  { label: 'BACKEND & DATA', value: 'FLASK, REST, SQLITE, SQL', tag: 'ACID INTEGRITY' },
+                  { label: 'CORE SPECIALTY', value: 'BACKEND & APIS', tag: 'FLASK · SPRING BOOT' },
+                  { label: 'DATA', value: 'POSTGRESQL & PGVECTOR', tag: 'QUERY TUNING' },
+                  { label: 'REAL-TIME', value: 'OPENCV & THREADS', tag: 'LIVE PIPELINES' },
+                  { label: 'FRONTEND & MOBILE', value: 'REACT · ANGULAR · ANDROID', tag: 'JAVA & TS' },
                 ].map((item, idx) => (
                   <div
                     key={idx}

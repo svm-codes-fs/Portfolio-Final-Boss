@@ -6,13 +6,13 @@ import { PERSONAL_INFO } from '../data/portfolioData';
 import { ArrowDown, Terminal, Cpu, Sparkles } from 'lucide-react';
 
 const FLOATING_SKILLS = [
-  { text: 'ANDROID SDK', x: '8%', y: '20%', delay: 0.2, scale: 0.9, speed: 1.2 },
+  { text: 'SPRING BOOT', x: '8%', y: '20%', delay: 0.2, scale: 0.9, speed: 1.2 },
   { text: 'JAVA / OOP', x: '80%', y: '16%', delay: 0.4, scale: 0.85, speed: 0.9 },
   { text: 'PYTHON', x: '84%', y: '65%', delay: 0.3, scale: 0.9, speed: 1.1 },
   { text: 'REACT & TS', x: '10%', y: '72%', delay: 0.5, scale: 0.85, speed: 0.8 },
   { text: 'FLASK & REST', x: '74%', y: '38%', delay: 0.6, scale: 0.8, speed: 1.3 },
-  { text: 'AI / ML (XAI)', x: '16%', y: '45%', delay: 0.7, scale: 0.8, speed: 1.0 },
-  { text: 'SQLITE & SQL', x: '60%', y: '82%', delay: 0.8, scale: 0.85, speed: 0.7 },
+  { text: 'REDIS & CELERY', x: '16%', y: '45%', delay: 0.7, scale: 0.8, speed: 1.0 },
+  { text: 'POSTGRESQL', x: '60%', y: '82%', delay: 0.8, scale: 0.85, speed: 0.7 },
   { text: 'FULL-STACK', x: '26%', y: '84%', delay: 0.9, scale: 0.8, speed: 1.15 },
 ];
 
@@ -242,7 +242,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
         <div className="flex items-center gap-3 text-xs text-[#9CA3AF] max-w-xl">
           <span className="w-2 h-2 rounded-full bg-[#C8FF00] shrink-0 animate-pulse" />
           <p className="leading-normal">
-            Computer Engineering at <span className="text-[#ECE7DE] font-medium">Thapar Institute</span> · Focused on Android, Full-Stack & ML pipelines.
+            Computer Engineering at <span className="text-[#ECE7DE] font-medium">Thapar Institute</span> · Backend-focused: APIs, databases and real-time systems.
           </p>
         </div>
 

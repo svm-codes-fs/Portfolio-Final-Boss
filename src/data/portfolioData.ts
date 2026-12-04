@@ -3,7 +3,7 @@ import { Project, Experience, Achievement, Education, BuildDomain, SkillCategory
 export const PERSONAL_INFO = {
   name: 'SHIVAM RAJ',
   title: 'Computer Engineering Student & Software Developer',
-  focusAreas: ['Android Development', 'Full-Stack Systems', 'AI & Machine Learning', 'Backend & DBs'],
+  focusAreas: ['Backend & APIs', 'Databases & Performance', 'Real-Time Systems', 'Full-Stack'],
   location: 'Patiala / India',
   email: 'sraj.coe@gmail.com',
   phone: '+91 8210674035',
@@ -15,7 +15,7 @@ export const PERSONAL_INFO = {
   resumeUrl: 'https://drive.google.com/file/d/17FkdiL9x_pb5hu2234tstvEQKvNukJUW/view?usp=drive_link',
   resumeDownloadUrl: 'https://drive.google.com/uc?export=download&id=17FkdiL9x_pb5hu2234tstvEQKvNukJUW',
   statement: 'I LIKE TURNING MESSY PROBLEMS INTO SOFTWARE THAT ACTUALLY WORKS.',
-  bio: "I'm Shivam Raj, a Computer Engineering undergraduate at Thapar Institute of Engineering and Technology (Batch of 2028). I specialize in building practical, high-performance software across Android, full-stack web applications, backend APIs, and explainable machine learning systems. Driven by strong fundamentals in Data Structures & Algorithms, Object-Oriented Design, and clean system architecture.",
+  bio: "I'm Shivam Raj, a Computer Engineering undergraduate at Thapar Institute of Engineering and Technology (Batch of 2028). I'm backend-focused: I build and measure production-style systems — multi-tenant Flask/PostgreSQL APIs, query tuning, background workers and real-time pipelines — and I've also shipped Android features in an industry internship.",
 };
 
 export const PROJECTS: Project[] = [
@@ -32,9 +32,10 @@ export const PROJECTS: Project[] = [
     role: 'Full-Stack & AI Engineer',
     highlights: [
       'Built a multi-tenant recruitment platform for students, placement cells and platform admins; isolated each college’s data with SQLAlchemy session hooks plus a PostgreSQL trigger, verified by tenant-isolation tests',
-      'Implemented AI resume parsing with the Claude API (validated structured outputs) and semantic job matching with local embeddings in pgvector, reaching 0.95 precision@5 on a labelled evaluation set',
+      'Implemented AI resume parsing with the Claude API (validated structured outputs) and semantic job matching with local embeddings in pgvector, reaching 0.95 precision@5 on a labelled synthetic set (0.89 skills-only); dropped an HNSW index after measuring only 0.26 recall under the per-college filter',
       'Designed async pipelines with Celery and Redis (resume parsing, interview scoring, bulk imports, scheduled offer expiry) with real-time Socket.IO notifications delivered from worker processes',
-      'Profiled with EXPLAIN ANALYZE: composite indexes made the busiest admin query 38× faster and pagination cut an endpoint from 1,081 ms to 26 ms; load-tested at 100 concurrent users, p95 250 ms, zero errors'
+      'Profiled with EXPLAIN ANALYZE: composite indexes made the busiest admin query 38× faster and pagination cut an endpoint from 1,081 ms to 26 ms; load-tested with Locust on 5,000 students and 20,000 applications: 100 concurrent users at 47 req/s, p95 250 ms, zero errors',
+      '58 tests (89% coverage) run on SQLite and PostgreSQL in GitHub Actions CI on every push'
     ],
     architectureOverview: 'React + Vite SPA behind nginx → Flask API (JWT cookies, Socket.IO, per-college tenancy hooks) → PostgreSQL 16 + pgvector, with Celery workers on Redis calling the Claude API and local fastembed embeddings.',
     metrics: [
@@ -48,58 +49,60 @@ export const PROJECTS: Project[] = [
     visualType: 'placeiq'
   },
   {
-    id: 'loanlens',
+    id: 'alerta',
     number: '02',
-    title: 'LOANLENS',
-    subtitle: 'Explainable Loan Approval Prediction System',
-    tagline: 'End-to-end ML pipeline with Explainable AI (XAI) for auditable credit risk assessment.',
-    description: 'Designed and built a full machine learning pipeline in Python (scikit-learn) and Flask to evaluate loan approval outcomes. Integrated an Explainable AI (XAI) layer with feature attribution scoring to provide transparent, auditable decision reasoning for non-technical credit officers and applicants.',
-    category: 'ML & Financial Technology',
-    year: '2024',
-    tags: ['Python', 'scikit-learn', 'Flask', 'RESTful APIs', 'SQL'],
-    role: 'ML & Backend Engineer',
+    title: 'ALERTA',
+    subtitle: 'Real-Time Driver Drowsiness Detection',
+    tagline: 'Real-time computer-vision pipeline that escalates alarms as a driver’s eyes stay closed.',
+    description: 'Extended an open-source drowsiness-detection base into a real-time monitoring system: OpenCV face and eye detection feeds a CNN eye-state classifier, and a Flask dashboard streams live video, escalating alarms and emergency alerts.',
+    category: 'Real-Time Systems & Computer Vision',
+    year: '2026',
+    tags: ['Python', 'OpenCV', 'TensorFlow / Keras', 'Flask', 'Multithreading'],
+    role: 'Developer',
     highlights: [
-      'Built a scalable financial risk modeling pipeline using Python and scikit-learn, applying feature engineering and algorithm selection across multiple classifiers – directly applicable to credit risk assessment',
-      'Implemented an XAI layer for auditable decision reasoning and deployed an interactive web interface via Flask and RESTful APIs, making data-driven financial insights accessible to non-technical users'
+      'Built a real-time pipeline: OpenCV face/eye detection → CNN eye-state classifier → live MJPEG stream and JSON API on a Flask dashboard',
+      'Ran the camera loop and alert delivery on separate threads with a lock around shared state, so detection never blocks on network I/O',
+      'Designed a 3-level escalating alarm (1 s / 2 s / 3 s of eye closure), blink-rate tracking, a no-face distraction alert and per-driver threshold calibration',
+      'Added low-light handling (automatic CLAHE contrast boost) and emergency alerts with a camera snapshot via Telegram and Gmail, with a cooldown to prevent spam',
+      'Trained and compared 4 model variants (baseline, augmented, lower learning rate, fine-tuned) and exported a TFLite model for a Raspberry Pi prototype'
     ],
-    architectureOverview: 'Python Flask REST API + scikit-learn Model Pipeline with JSON Feature Vectorization & Auditable Inference Engine.',
+    architectureOverview: 'Webcam → detector thread (Haar face/eye cascades, CLAHE night mode, CNN eye-state model) → shared state under a lock → Flask server (dashboard, MJPEG stream, JSON API) + alert thread (pygame alarm, Telegram, Gmail).',
     metrics: [
-      { label: 'Domain', value: 'FinTech / ML' },
-      { label: 'Inference Latency', value: '<45ms' },
-      { label: 'Decision Audit', value: '100% XAI' },
-      { label: 'Framework', value: 'Flask + scikit' }
+      { label: 'Alarm Levels', value: '3' },
+      { label: 'Escalation', value: '1s / 2s / 3s' },
+      { label: 'Model Variants Compared', value: '4' },
+      { label: 'Edge Export', value: 'TFLite' }
     ],
-    githubUrl: 'https://github.com/svm-codes-fs/LoanLens',
-    liveUrl: 'https://loan-lens-black.vercel.app/',
-    visualType: 'loanlens'
+    githubUrl: 'https://github.com/svm-codes-fs/Alerta',
+    liveUrl: 'https://github.com/svm-codes-fs/Alerta',
+    visualType: 'alerta'
   },
   {
-    id: 'presentplus',
+    id: 'kyc-portal',
     number: '03',
-    title: 'PRESENT PLUS',
-    subtitle: 'Student Attendance Tracker Android App',
-    tagline: 'Offline-first Android attendance management system built to eliminate paper-based logs.',
-    description: 'Led a 3-person engineering team end-to-end — from system architecture to production APK delivery. Built an offline-first Android application in Java and SQLite that replaced manual paper rolls for 200+ active student records with instant CSV/Excel export, automated percentage auditing, and tamper-resistant local records.',
-    category: 'Diploma Capstone Project',
-    year: '2024',
-    tags: ['Java', 'SQLite', 'MVC Architecture', 'Offline Local Storage'],
-    role: 'Lead Android Engineer & Architect',
-    featuredAward: '2ND PLACE — DISTRICT LEVEL HACKATHON',
-    featuredAwardYear: '2024',
+    title: 'KYC PORTAL',
+    subtitle: 'Identity Verification Dashboard (Team Project)',
+    tagline: 'Spring Boot REST API and Angular dashboard for creating, searching, updating and verifying KYC records.',
+    description: 'A team-built KYC verification portal with a Spring Boot backend and an Angular front end. My part: the KYC search, the update-KYC flow and the dashboard’s recent-activity log.',
+    category: 'Java Backend & Web (Team)',
+    year: '2026',
+    tags: ['Java', 'Spring Boot', 'Spring Data JPA', 'Angular', 'H2'],
+    role: 'Team Member — Search, Update & Activity Log',
     highlights: [
-      'Led a 3-person team end-to-end – from data schema design through delivery – building a scalable Android app replacing a manual attendance process for 200+ student records',
-      'Won 2nd Place at a District-Level Hackathon against multiple colleges, demonstrating algorithm-driven problem-solving under time pressure'
+      'Built the KYC search: a Spring Data JPA query matching ID type, ID number, date of birth and case-insensitive name, with optional gender and last-name filters, plus the Angular search page',
+      'Built the update-KYC flow: a PUT endpoint and an Angular form that opens pre-filled from the records table; fixed a bug where the name prefix was dropped on update',
+      'Built the dashboard’s recent-activity log, showing the 5 most recently changed records by their update timestamps'
     ],
-    architectureOverview: 'Clean Layered Architecture with Local SQLite Persistence Provider, Repository Pattern, and UI Activity View Binding.',
+    architectureOverview: 'Angular SPA → Spring Boot REST API (validation, global exception handler returning 400 / 404 / 409) → Spring Data JPA → H2 (file mode).',
     metrics: [
-      { label: 'Student Records', value: '200+' },
-      { label: 'Network Dependency', value: '0% (Offline)' },
-      { label: 'Hackathon Rank', value: '2nd Place' },
-      { label: 'Team Size', value: '3 Engineers' }
+      { label: 'Backend', value: 'Spring Boot' },
+      { label: 'Frontend', value: 'Angular' },
+      { label: 'My Scope', value: 'Search · Update · Log' },
+      { label: 'Team', value: 'Team Project' }
     ],
-    githubUrl: 'https://github.com/svm-codes-fs/svm-codes-fs-PresentPlus',
-    liveUrl: 'https://github.com/svm-codes-fs/svm-codes-fs-PresentPlus',
-    visualType: 'presentplus'
+    githubUrl: 'https://github.com/svm-codes-fs/kyc-portal',
+    liveUrl: 'https://github.com/svm-codes-fs/kyc-portal',
+    visualType: 'kyc'
   }
 ];
 
@@ -110,14 +113,14 @@ export const EXPERIENCES: Experience[] = [
     role: 'Android Application Development Intern',
     company: 'Code Infosystem Pvt. Ltd.',
     locationType: 'On-site',
-    description: 'Engineered and shipped production Android features using Java, XML, Activities, and Intents within a live client-facing software product.',
+    description: 'Shipped Android features in Java to a live client-facing app.',
     achievements: [
-      'Engineered and shipped 5+ production Android features using Java, MVC architecture, XML, Activities, and Intents within a live client-facing codebase',
-      'Integrated backend REST API logic with modular, multithreaded UI workflows following SOLID principles, improving code maintainability by an estimated 20% and reducing debugging time',
-      'Identified and resolved 15+ runtime crashes via systematic root-cause analysis and unit testing, directly improving application stability',
-      'Contributed to 10+ pull requests using Git-based version control, enforcing branching standards across a cross-functional engineering team'
+      'Shipped 5+ features in Java (Activities, Intents, XML layouts) to a live client-facing Android app',
+      'Integrated backend REST APIs into the app, running network calls on background threads',
+      'Fixed 15+ runtime crashes through root-cause analysis and targeted unit tests',
+      'Opened 10+ pull requests and took part in code reviews within the team’s Git branching workflow'
     ],
-    techStack: ['Java', 'Android SDK', 'XML', 'Android Studio', 'Git', 'Debugging']
+    techStack: ['Java', 'Android SDK', 'XML', 'REST APIs', 'Git']
   }
 ];
 
@@ -129,17 +132,17 @@ export const ACHIEVEMENTS: Achievement[] = [
     context: 'MULTI-COLLEGE COMPETITIVE ENGINEERING HACKATHON',
     subcontext: 'PRESENTPLUS — ANDROID ATTENDANCE MANAGEMENT SYSTEM',
     year: '2024',
-    description: 'Awarded 2nd Place out of competing multi-college software teams for designing, architecting, and live-pitching PresentPlus — an offline-first Android application replacing manual paper attendance for 200+ students.',
+    description: '2nd place at a district-level, multi-college hackathon with PresentPlus — an Android attendance app (Java, SQLite) built by a 3-person team I led, replacing paper attendance for 200+ student records.',
     tags: ['Hackathon', 'Android', '2nd Place', 'Rapid Prototyping']
   },
   {
     number: '02',
     place: 'CERTIFIED',
-    title: 'AGENTIC AI ASSOCIATE',
-    context: 'ORACLE UNIVERSITY FOUNDATIONS ASSOCIATE',
+    title: 'AGENTIC AI FOUNDATIONS ASSOCIATE',
+    context: 'ORACLE UNIVERSITY',
     subcontext: 'CREDENTIAL ID: 330498011AAI26OFA',
     year: '2026',
-    description: 'Certified by Oracle University in foundational Agentic AI concepts, autonomous tool calling, multi-agent coordination, and predictive model integration.',
+    description: 'Oracle Certified Foundations Associate — Agentic AI: a foundations-level certification in agentic AI concepts.',
     tags: ['Oracle', 'Agentic AI', 'Certification', 'AI Systems'],
     link: 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=66578755EF293EBCAB385B4E29A875473005EC110011AAFF0149607F778F87EC'
   },
@@ -178,38 +181,31 @@ export const EDUCATIONS: Education[] = [
 export const WHAT_I_BUILD: BuildDomain[] = [
   {
     number: '01',
-    title: 'ANDROID DEVELOPMENT',
-    tagline: 'Native, reliable mobile experiences with offline resilience.',
-    description: 'Building robust native Android applications utilizing Java/Kotlin, Android SDK, Activities/Intents architecture, SQLite local persistence, and intuitive XML layouts that withstand network drops and edge cases.',
-    capabilities: ['Native Android SDK', 'Offline-First SQLite Architecture', 'Modular Activity Workflows', 'Crash Debugging & Profiling']
+    title: 'BACKEND & API DEVELOPMENT',
+    tagline: 'REST APIs that are tested, measured and multi-tenant safe.',
+    description: 'Designing REST APIs in Flask and Spring Boot with request validation, clean error responses, background workers (Celery + Redis) and live updates over Socket.IO.',
+    capabilities: ['Flask & Spring Boot REST APIs', 'Celery / Redis Background Jobs', 'Multi-Tenant Data Isolation', 'pytest & CI on Every Push']
   },
   {
     number: '02',
-    title: 'FULL-STACK DEVELOPMENT',
-    tagline: 'End-to-end web architectures with modern client & server execution.',
-    description: 'Engineering responsive client applications in React paired with high-efficiency RESTful backends, state synchronization, role-based workflows, and clean modular codebases.',
-    capabilities: ['React & TypeScript', 'State Management & Component Architecture', 'Tailwind CSS Systems', 'Full Lifecycle Delivery']
+    title: 'DATABASES & PERFORMANCE',
+    tagline: 'Schemas and queries tuned with real measurements.',
+    description: 'Designing PostgreSQL schemas, adding indexes only where EXPLAIN ANALYZE shows they help, fixing N+1 queries, and load-testing with Locust before calling something fast.',
+    capabilities: ['PostgreSQL & pgvector', 'Indexing & Query Tuning', 'N+1 Fixes & Pagination', 'Load Testing (Locust)']
   },
   {
     number: '03',
-    title: 'MACHINE LEARNING & AI',
-    tagline: 'Predictive modeling with transparency and explainability.',
-    description: 'Developing data preprocessing pipelines, scikit-learn classification models, feature attribution scoring (XAI), and agentic autonomous tool-calling integrations.',
-    capabilities: ['scikit-learn Pipelines', 'Explainable AI (XAI)', 'Agentic AI Workflows', 'Model Evaluation & Tuning']
+    title: 'REAL-TIME SYSTEMS',
+    tagline: 'Live pipelines that keep running while I/O happens elsewhere.',
+    description: 'Building real-time pipelines with separate worker threads, shared state under locks, live video streaming and alerting — as in Alerta’s camera-to-dashboard pipeline.',
+    capabilities: ['Multithreading', 'OpenCV Pipelines', 'MJPEG Streaming', 'Alerting with Cooldowns']
   },
   {
     number: '04',
-    title: 'BACKEND & API DEVELOPMENT',
-    tagline: 'Lightweight, deterministic services and secure data routing.',
-    description: 'Designing REST API endpoints in Python Flask and Node.js with structured request validation, clean error handling, JSON serialization, and cross-platform clients.',
-    capabilities: ['Flask & Node.js REST APIs', 'Request Routing & Middleware', 'JSON Serialization', 'Error Boundary Logic']
-  },
-  {
-    number: '05',
-    title: 'DATABASE DESIGN',
-    tagline: 'Structured schemas with ACID safety and optimized querying.',
-    description: 'Crafting relational schemas in SQLite and MySQL, establishing referential integrity, indexes, efficient queries, and local caching strategies.',
-    capabilities: ['SQLite & MySQL Schemas', 'Relational Normalization', 'Index Optimization', 'Offline Persistence Layers']
+    title: 'FULL-STACK & MOBILE',
+    tagline: 'Front ends and apps on top of the APIs.',
+    description: 'Building React and Angular front ends for my backends, and native Android features in Java from an industry internship.',
+    capabilities: ['React & TypeScript', 'Angular', 'Android SDK (Java)', 'Docker']
   }
 ];
 
@@ -217,45 +213,45 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     category: 'LANGUAGES',
     skills: [
-      { name: 'Java', level: 'Core / Android', highlight: true },
-      { name: 'Python', level: 'ML & Backend', highlight: true },
-      { name: 'C++', level: 'DSA & Systems', highlight: true },
-      { name: 'JavaScript', level: 'ES6+' },
-      { name: 'TypeScript', level: 'Type-Safe Web' },
-      { name: 'SQL', level: 'Relational DBs', highlight: true }
-    ]
-  },
-  {
-    category: 'MOBILE & FRONTEND',
-    skills: [
-      { name: 'Android SDK', level: 'Native Mobile', highlight: true },
-      { name: 'XML Layouts', level: 'UI Workflows' },
-      { name: 'React', level: 'Modern Frontend', highlight: true },
-      { name: 'Tailwind CSS', level: 'Design Systems' },
-      { name: 'HTML5 / CSS3', level: 'Web Standards' },
-      { name: 'Vite', level: 'Build Tooling' }
+      { name: 'Java', level: 'Backend / Android', highlight: true },
+      { name: 'Python', level: 'Backend', highlight: true },
+      { name: 'C++', level: 'DSA', highlight: true },
+      { name: 'SQL', level: 'PostgreSQL', highlight: true },
+      { name: 'JavaScript', level: 'Web' },
+      { name: 'TypeScript', level: 'React / Angular' }
     ]
   },
   {
     category: 'BACKEND & DATA',
     skills: [
-      { name: 'Flask', level: 'Python APIs', highlight: true },
-      { name: 'Node.js', level: 'Runtime' },
-      { name: 'REST APIs', level: 'Design & Integration', highlight: true },
-      { name: 'SQLite', level: 'Local Persistence', highlight: true },
-      { name: 'MySQL', level: 'Relational Store' },
-      { name: 'scikit-learn', level: 'ML Pipelines', highlight: true }
+      { name: 'Flask', level: 'REST APIs', highlight: true },
+      { name: 'Spring Boot', level: 'REST APIs', highlight: true },
+      { name: 'PostgreSQL', level: 'Indexing & Tuning', highlight: true },
+      { name: 'pgvector', level: 'Vector Search' },
+      { name: 'Redis & Celery', level: 'Background Jobs' },
+      { name: 'SQLite', level: 'Local Storage' }
+    ]
+  },
+  {
+    category: 'FRONTEND & MOBILE',
+    skills: [
+      { name: 'React', level: 'SPA', highlight: true },
+      { name: 'Angular', level: 'SPA' },
+      { name: 'Android SDK', level: 'Java', highlight: true },
+      { name: 'OpenCV', level: 'Computer Vision' },
+      { name: 'TensorFlow / Keras', level: 'CNN Models' },
+      { name: 'Claude API', level: 'LLM Integration' }
     ]
   },
   {
     category: 'TOOLS & PRACTICES',
     skills: [
       { name: 'Git & GitHub', level: 'Version Control', highlight: true },
-      { name: 'Android Studio', level: 'IDE & Profiler', highlight: true },
-      { name: 'VS Code', level: 'Development' },
-      { name: 'Linux', level: 'Environment' },
+      { name: 'GitHub Actions', level: 'CI/CD', highlight: true },
       { name: 'Docker', level: 'Containers' },
-      { name: 'DSA & OOP', level: 'Core Fundamentals', highlight: true }
+      { name: 'pytest', level: 'Testing' },
+      { name: 'Locust', level: 'Load Testing' },
+      { name: 'DSA & OOP', level: 'Fundamentals', highlight: true }
     ]
   }
 ];

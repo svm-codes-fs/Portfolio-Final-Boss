@@ -146,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenContact }) =
               { id: 'work', label: '01 / WORK', desc: 'Selected Engineering Projects' },
               { id: 'about', label: '02 / ABOUT', desc: 'Background & Philosophy' },
               { id: 'experience', label: '03 / EXPERIENCE', desc: 'Industry & Engineering Timeline' },
-              { id: 'what-i-build', label: '04 / DOMAINS', desc: 'Android, Full-Stack, AI/ML' },
+              { id: 'what-i-build', label: '04 / DOMAINS', desc: 'Backend, Data, Real-Time' },
               { id: 'skills', label: '05 / SKILLS', desc: 'Languages, Frameworks, Systems' },
               { id: 'contact', label: '06 / CONTACT', desc: 'Get in Touch' },
             ].map((item) => (

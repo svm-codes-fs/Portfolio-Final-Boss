@@ -39,7 +39,7 @@ export const SelectedWork: React.FC = () => {
             MY PROJECTS
           </h2>
           <p className="font-mono-code text-xs sm:text-sm text-[#9CA3AF] uppercase tracking-[0.2em] leading-relaxed max-w-2xl text-center">
-            FROM NATIVE ANDROID WORKFLOWS TO EXPLAINABLE AI PIPELINES — EVERY BUILD HERE SOLVES A REAL-WORLD PROBLEM WITH PRECISION AND SPEED.
+            A MULTI-TENANT BACKEND, A REAL-TIME COMPUTER-VISION PIPELINE AND A JAVA REST API — WITH THE NUMBERS I MEASURED.
           </p>
         </div>
 

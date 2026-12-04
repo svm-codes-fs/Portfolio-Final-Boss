@@ -21,7 +21,7 @@ export const SkillsSection: React.FC = () => {
             SKILLS
           </h2>
           <p className="font-mono-code text-xs sm:text-sm text-[#A0A0A0] mt-2">
-            Deterministic competencies, tooling & frameworks.
+            Languages, frameworks and tools I've used in real projects.
           </p>
         </div>
 
@@ -73,7 +73,7 @@ export const SkillsSection: React.FC = () => {
             <span>SYSTEM FOCUS: DATA STRUCTURES · OBJECT-ORIENTED DESIGN · CLEAN ARCHITECTURE</span>
           </div>
           <span className="text-[11px] text-[#A0A0A0]/60 uppercase">
-            CERTIFIED AGENTIC AI (ORACLE)
+            ORACLE AGENTIC AI FOUNDATIONS ASSOCIATE
           </span>
         </div>
       </div>

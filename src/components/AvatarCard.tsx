@@ -44,7 +44,7 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({ onOpenContact }) => {
         }`}
       >
         <span className="w-2 h-2 rounded-full bg-[#C8FF00] animate-pulse" />
-        <span>I'm open to work! DM or Book a Call Now...</span>
+        <span>Open to Summer 2027 SDE internships. Email me.</span>
       </div>
 
       {/* Main Avatar Container */}

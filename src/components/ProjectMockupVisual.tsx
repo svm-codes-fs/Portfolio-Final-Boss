@@ -1,297 +1,149 @@
 import React from 'react';
-import { Smartphone, CheckCircle, XCircle, AlertCircle, Database, ShieldAlert, Cpu, BarChart3, Users, FileSpreadsheet, Layers, Sparkles } from 'lucide-react';
+import { Gauge, Eye, Bell, Server } from 'lucide-react';
 
 interface ProjectMockupVisualProps {
-  type: 'presentplus' | 'loanlens' | 'placement' | 'placeiq' | 'agentic';
+  type: 'placeiq' | 'alerta' | 'kyc';
 }
 
-export const ProjectMockupVisual: React.FC<ProjectMockupVisualProps> = ({ type }) => {
-  if (type === 'presentplus') {
-    return (
-      <div className="w-full h-full min-h-[340px] sm:min-h-[420px] bg-[#0E0E0E] rounded-xl border border-[#222222] p-4 sm:p-6 flex flex-col justify-between overflow-hidden relative group-hover:border-[#C8FF00]/40 transition-colors">
-        {/* Background Subtle Grid & Blueprint Lines */}
-        <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
-        
-        {/* Top Bar / Phone Header */}
-        <div className="relative z-10 flex items-center justify-between border-b border-[#222222] pb-3 font-mono-code text-xs">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#C8FF00]" />
-            <span className="text-[#F5F5F0] font-semibold tracking-wider uppercase">PRESENTPLUS // ANDROID_NATIVE</span>
-          </div>
-          <span className="px-2 py-0.5 rounded bg-[#C8FF00]/15 text-[#C8FF00] text-[10px] font-bold tracking-widest uppercase">
-            OFFLINE_SQLITE_STORAGE
-          </span>
-        </div>
+// Every number shown here is a real, measured or configured value from the project's repo.
+// No invented users, companies or outcomes.
 
-        {/* Realistic Android App UI Simulation */}
-        <div className="relative z-10 my-auto py-3">
-          <div className="max-w-md mx-auto bg-[#141414] rounded-lg border border-[#282828] p-3 sm:p-4 shadow-2xl">
-            {/* App Internal Bar */}
-            <div className="flex justify-between items-center mb-3 pb-2 border-b border-[#222222]">
-              <div>
-                <div className="text-xs font-bold text-[#F5F5F0]">Batch 2024 · Computer Engg</div>
-                <div className="text-[10px] text-[#A0A0A0] font-mono-code">Total Students: 200 | Present: 184</div>
-              </div>
-              <div className="text-right">
-                <span className="font-mono-code text-[11px] text-[#C8FF00] font-bold">92.0% ATTENDANCE</span>
-              </div>
-            </div>
+const Frame: React.FC<{ title: string; badge: string; footerLeft: string; footerRight: string; children: React.ReactNode }> = ({
+  title,
+  badge,
+  footerLeft,
+  footerRight,
+  children,
+}) => (
+  <div className="w-full h-full min-h-[340px] sm:min-h-[420px] bg-[#0E0E0E] rounded-xl border border-[#222222] p-4 sm:p-6 flex flex-col justify-between overflow-hidden relative group-hover:border-[#C8FF00]/40 transition-colors">
+    <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
 
-            {/* Simulated Student Attendance Rows */}
-            <div className="space-y-2 font-mono-code text-xs">
-              {[
-                { roll: 'COE-101', name: 'Aarav Sharma', status: 'PRESENT', time: '09:02 AM' },
-                { roll: 'COE-102', name: 'Bhavna Patel', status: 'PRESENT', time: '09:04 AM' },
-                { roll: 'COE-103', name: 'Chetan Verma', status: 'ABSENT', time: '—' },
-                { roll: 'COE-104', name: 'Divya Nair', status: 'PRESENT', time: '09:07 AM' },
-              ].map((row, i) => (
-                <div
-                  key={i}
-                  className="flex items-center justify-between p-2 rounded bg-[#1A1A1A] border border-[#262626]"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-[#A0A0A0]">{row.roll}</span>
-                    <span className="text-[#F5F5F0] font-medium text-[11px]">{row.name}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    {row.status === 'PRESENT' ? (
-                      <span className="flex items-center gap-1 text-[10px] text-[#C8FF00] font-semibold">
-                        <CheckCircle className="w-3 h-3" /> PRESENT
-                      </span>
-                    ) : (
-                      <span className="flex items-center gap-1 text-[10px] text-[#FF4D4D] font-semibold">
-                        <XCircle className="w-3 h-3" /> ABSENT
-                      </span>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Quick Actions */}
-            <div className="mt-3 pt-2 border-t border-[#222222] flex items-center justify-between font-mono-code text-[10px]">
-              <span className="text-[#A0A0A0] flex items-center gap-1">
-                <Database className="w-3 h-3 text-[#C8FF00]" /> SQLite Local Transaction Active
-              </span>
-              <span className="text-[#C8FF00] flex items-center gap-1">
-                <FileSpreadsheet className="w-3 h-3" /> Export CSV ↗
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Technical Footer Badges */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#222222] font-mono-code text-[11px] text-[#A0A0A0]">
-          <span>HACKATHON FINALIST // 2ND PLACE</span>
-          <span className="text-[#F5F5F0]">NO-NETWORK TOLERANT</span>
-        </div>
+    <div className="relative z-10 flex items-center justify-between border-b border-[#222222] pb-3 font-mono-code text-xs">
+      <div className="flex items-center gap-2">
+        <span className="w-2.5 h-2.5 rounded-full bg-[#C8FF00]" />
+        <span className="text-[#F5F5F0] font-semibold tracking-wider uppercase">{title}</span>
       </div>
-    );
-  }
+      <span className="px-2 py-0.5 rounded bg-[#C8FF00]/15 text-[#C8FF00] text-[10px] font-bold tracking-widest uppercase">
+        {badge}
+      </span>
+    </div>
 
-  if (type === 'loanlens') {
-    return (
-      <div className="w-full h-full min-h-[340px] sm:min-h-[420px] bg-[#0E0E0E] rounded-xl border border-[#222222] p-4 sm:p-6 flex flex-col justify-between overflow-hidden relative group-hover:border-[#C8FF00]/40 transition-colors">
-        <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
-
-        {/* Header */}
-        <div className="relative z-10 flex items-center justify-between border-b border-[#222222] pb-3 font-mono-code text-xs">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#C8FF00]" />
-            <span className="text-[#F5F5F0] font-semibold tracking-wider uppercase">LOANLENS // XAI_ENGINE</span>
-          </div>
-          <span className="px-2 py-0.5 rounded bg-[#C8FF00]/15 text-[#C8FF00] text-[10px] font-bold tracking-widest uppercase">
-            FLASK + SCIKIT-LEARN
-          </span>
-        </div>
-
-        {/* XAI Attribution Visualization Simulation */}
-        <div className="relative z-10 my-auto py-3">
-          <div className="max-w-md mx-auto bg-[#141414] rounded-lg border border-[#282828] p-3 sm:p-4 shadow-2xl space-y-3">
-            <div className="flex justify-between items-center pb-2 border-b border-[#222222]">
-              <div>
-                <span className="text-[10px] text-[#A0A0A0] font-mono-code">PREDICTION OUTCOME</span>
-                <div className="text-sm font-bold text-[#C8FF00] flex items-center gap-1.5">
-                  <CheckCircle className="w-4 h-4" /> APPROVED (88.4% CONFIDENCE)
-                </div>
-              </div>
-              <div className="text-right">
-                <span className="text-[9px] text-[#A0A0A0] font-mono-code">LATENCY</span>
-                <div className="text-xs font-mono-code text-[#F5F5F0]">38ms</div>
-              </div>
-            </div>
-
-            {/* Feature Attribution Bars */}
-            <div className="space-y-2 font-mono-code text-xs">
-              <span className="text-[10px] text-[#A0A0A0] uppercase tracking-wider block">
-                Top Decision Attribution Weights (XAI)
-              </span>
-
-              {[
-                { factor: 'Credit Score (>750)', weight: '+0.42', width: '85%', positive: true },
-                { factor: 'Debt-to-Income (<28%)', weight: '+0.28', width: '68%', positive: true },
-                { factor: 'Employment History (>3yr)', weight: '+0.15', width: '45%', positive: true },
-                { factor: 'Requested Loan Amount', weight: '-0.09', width: '25%', positive: false },
-              ].map((item, idx) => (
-                <div key={idx} className="space-y-1">
-                  <div className="flex justify-between text-[11px]">
-                    <span className="text-[#F5F5F0]">{item.factor}</span>
-                    <span className={item.positive ? 'text-[#C8FF00]' : 'text-[#FF4D4D]'}>
-                      {item.weight}
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full bg-[#222222] rounded-full overflow-hidden">
-                    <div
-                      className={`h-full rounded-full ${item.positive ? 'bg-[#C8FF00]' : 'bg-[#FF4D4D]'}`}
-                      style={{ width: item.width }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#222222] font-mono-code text-[11px] text-[#A0A0A0]">
-          <span>AUDITABLE INFERENCE</span>
-          <span className="text-[#C8FF00]">REST API ENDPOINTS</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (type === 'placeiq') {
-    return (
-      <div className="w-full h-full min-h-[340px] sm:min-h-[420px] bg-[#0E0E0E] rounded-xl border border-[#222222] p-4 sm:p-6 flex flex-col justify-between overflow-hidden relative group-hover:border-[#C8FF00]/40 transition-colors">
-        <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
-
-        {/* Header */}
-        <div className="relative z-10 flex items-center justify-between border-b border-[#222222] pb-3 font-mono-code text-xs">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#C8FF00]" />
-            <span className="text-[#F5F5F0] font-semibold tracking-wider uppercase">PLACEIQ // AI_MATCHING</span>
-          </div>
-          <span className="px-2 py-0.5 rounded bg-[#C8FF00]/15 text-[#C8FF00] text-[10px] font-bold tracking-widest uppercase">
-            PGVECTOR + CLAUDE
-          </span>
-        </div>
-
-        {/* Ranked Job Matches Simulation */}
-        <div className="relative z-10 my-auto py-3">
-          <div className="max-w-md mx-auto bg-[#141414] rounded-lg border border-[#282828] p-3 sm:p-4 shadow-2xl space-y-3">
-            <div className="flex justify-between items-center pb-2 border-b border-[#222222]">
-              <div>
-                <span className="text-[10px] text-[#A0A0A0] font-mono-code">RESUME PARSED BY AI</span>
-                <div className="text-sm font-bold text-[#C8FF00] flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4" /> 14 SKILLS · 3 PROJECTS
-                </div>
-              </div>
-              <div className="text-right">
-                <span className="text-[9px] text-[#A0A0A0] font-mono-code">PRECISION@5</span>
-                <div className="text-xs font-mono-code text-[#F5F5F0]">0.95</div>
-              </div>
-            </div>
-
-            <div className="space-y-2 font-mono-code text-xs">
-              <span className="text-[10px] text-[#A0A0A0] uppercase tracking-wider block">
-                Drives Ranked By Fit
-              </span>
-              {[
-                { company: 'Texas Instruments · Backend Engineer', fit: '92%', width: '92%', eligible: true },
-                { company: 'Adobe · Full-Stack Developer', fit: '84%', width: '84%', eligible: true },
-                { company: 'Goldman Sachs · Analyst', fit: '71%', width: '71%', eligible: false },
-              ].map((item, idx) => (
-                <div key={idx} className="space-y-1">
-                  <div className="flex justify-between text-[11px]">
-                    <span className="text-[#F5F5F0]">{item.company}</span>
-                    {item.eligible ? (
-                      <span className="text-[#C8FF00]">{item.fit}</span>
-                    ) : (
-                      <span className="flex items-center gap-1 text-[#FF4D4D]">
-                        <AlertCircle className="w-3 h-3" /> CGPA RULE
-                      </span>
-                    )}
-                  </div>
-                  <div className="h-1.5 w-full bg-[#222222] rounded-full overflow-hidden">
-                    <div
-                      className={`h-full rounded-full ${item.eligible ? 'bg-[#C8FF00]' : 'bg-[#FF4D4D]'}`}
-                      style={{ width: item.width }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#222222] font-mono-code text-[11px] text-[#A0A0A0]">
-          <span>MULTI-TENANT ISOLATION</span>
-          <span className="text-[#C8FF00]">CELERY + SOCKET.IO</span>
-        </div>
-      </div>
-    );
-  }
-
-  // Default: placement
-  return (
-    <div className="w-full h-full min-h-[340px] sm:min-h-[420px] bg-[#0E0E0E] rounded-xl border border-[#222222] p-4 sm:p-6 flex flex-col justify-between overflow-hidden relative group-hover:border-[#C8FF00]/40 transition-colors">
-      <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
-
-      {/* Header */}
-      <div className="relative z-10 flex items-center justify-between border-b border-[#222222] pb-3 font-mono-code text-xs">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#C8FF00]" />
-          <span className="text-[#F5F5F0] font-semibold tracking-wider uppercase">PLACEMENT ENGINE // RECRUITMENT_CORE</span>
-        </div>
-        <span className="px-2 py-0.5 rounded bg-[#C8FF00]/15 text-[#C8FF00] text-[10px] font-bold tracking-widest uppercase">
-          REACT + SQL SCHEMA
-        </span>
-      </div>
-
-      {/* Placement System Simulation */}
-      <div className="relative z-10 my-auto py-3">
-        <div className="max-w-md mx-auto bg-[#141414] rounded-lg border border-[#282828] p-3 sm:p-4 shadow-2xl space-y-3">
-          <div className="grid grid-cols-3 gap-2 text-center font-mono-code">
-            <div className="p-2 rounded bg-[#1A1A1A] border border-[#262626]">
-              <span className="text-[9px] text-[#A0A0A0]">ELIGIBLE</span>
-              <div className="text-sm font-bold text-[#F5F5F0]">142</div>
-            </div>
-            <div className="p-2 rounded bg-[#1A1A1A] border border-[#262626]">
-              <span className="text-[9px] text-[#A0A0A0]">SHORTLISTED</span>
-              <div className="text-sm font-bold text-[#C8FF00]">38</div>
-            </div>
-            <div className="p-2 rounded bg-[#1A1A1A] border border-[#262626]">
-              <span className="text-[9px] text-[#A0A0A0]">OFFERS</span>
-              <div className="text-sm font-bold text-[#F5F5F0]">12</div>
-            </div>
-          </div>
-
-          <div className="space-y-1.5 font-mono-code text-xs">
-            <div className="flex items-center justify-between p-2 rounded bg-[#1A1A1A] border border-[#262626]">
-              <div>
-                <div className="text-[#F5F5F0] font-medium text-[11px]">Goldman Sachs · Software Analyst</div>
-                <div className="text-[9px] text-[#A0A0A0]">Min GPA: 8.0 | Criteria: No Active Backlogs</div>
-              </div>
-              <span className="px-2 py-0.5 rounded bg-[#C8FF00]/10 text-[#C8FF00] text-[10px]">ACTIVE</span>
-            </div>
-            <div className="flex items-center justify-between p-2 rounded bg-[#1A1A1A] border border-[#262626]">
-              <div>
-                <div className="text-[#F5F5F0] font-medium text-[11px]">Oracle · Cloud Systems Engineer</div>
-                <div className="text-[9px] text-[#A0A0A0]">Min GPA: 7.5 | Skills: Java, Python, SQL</div>
-              </div>
-              <span className="px-2 py-0.5 rounded bg-[#C8FF00]/10 text-[#C8FF00] text-[10px]">OPEN</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#222222] font-mono-code text-[11px] text-[#A0A0A0]">
-        <span>ROLE-BASED WORKFLOWS</span>
-        <span className="text-[#F5F5F0]">NORMALIZED DATA MODEL</span>
+    <div className="relative z-10 my-auto py-3">
+      <div className="max-w-md mx-auto bg-[#141414] rounded-lg border border-[#282828] p-3 sm:p-4 shadow-2xl space-y-3">
+        {children}
       </div>
     </div>
+
+    <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#222222] font-mono-code text-[11px] text-[#A0A0A0]">
+      <span>{footerLeft}</span>
+      <span className="text-[#C8FF00]">{footerRight}</span>
+    </div>
+  </div>
+);
+
+const BeforeAfter: React.FC<{ label: string; before: string; after: string; gain: string }> = ({ label, before, after, gain }) => (
+  <div className="flex items-center justify-between p-2 rounded bg-[#1A1A1A] border border-[#262626] font-mono-code">
+    <div>
+      <div className="text-[#F5F5F0] font-medium text-[11px]">{label}</div>
+      <div className="text-[10px] text-[#A0A0A0]">
+        {before} → <span className="text-[#F5F5F0]">{after}</span>
+      </div>
+    </div>
+    <span className="px-2 py-0.5 rounded bg-[#C8FF00]/10 text-[#C8FF00] text-[10px] font-bold">{gain}</span>
+  </div>
+);
+
+export const ProjectMockupVisual: React.FC<ProjectMockupVisualProps> = ({ type }) => {
+  if (type === 'placeiq') {
+    return (
+      <Frame title="PLACEIQ // BENCHMARKS" badge="MEASURED" footerLeft="SOURCE: BENCHMARKS.MD IN REPO" footerRight="EXPLAIN ANALYZE + LOCUST">
+        <div className="flex items-center gap-1.5 text-[10px] text-[#A0A0A0] font-mono-code uppercase tracking-wider pb-2 border-b border-[#222222]">
+          <Gauge className="w-3.5 h-3.5 text-[#C8FF00]" /> Before → after optimisation
+        </div>
+        <div className="space-y-2">
+          <BeforeAfter label="Admin applications endpoint" before="1,081 ms" after="26 ms" gain="−97%" />
+          <BeforeAfter label="Busiest admin query" before="5.3 ms" after="0.14 ms" gain="38×" />
+          <BeforeAfter label="Response size" before="2.7 MB" after="21 KB" gain="PAGINATED" />
+        </div>
+        <div className="grid grid-cols-3 gap-2 text-center font-mono-code pt-1">
+          <div className="p-2 rounded bg-[#1A1A1A] border border-[#262626]">
+            <span className="text-[9px] text-[#A0A0A0]">P95 @ 100 USERS</span>
+            <div className="text-sm font-bold text-[#F5F5F0]">250 ms</div>
+          </div>
+          <div className="p-2 rounded bg-[#1A1A1A] border border-[#262626]">
+            <span className="text-[9px] text-[#A0A0A0]">PRECISION@5</span>
+            <div className="text-sm font-bold text-[#C8FF00]">0.95</div>
+          </div>
+          <div className="p-2 rounded bg-[#1A1A1A] border border-[#262626]">
+            <span className="text-[9px] text-[#A0A0A0]">COVERAGE</span>
+            <div className="text-sm font-bold text-[#F5F5F0]">89%</div>
+          </div>
+        </div>
+      </Frame>
+    );
+  }
+
+  if (type === 'alerta') {
+    const levels = [
+      { level: 'LEVEL 1', closed: 'Eyes closed 1 s', volume: '30%', width: '30%' },
+      { level: 'LEVEL 2', closed: 'Eyes closed 2 s', volume: '65%', width: '65%' },
+      { level: 'LEVEL 3', closed: 'Eyes closed 3 s', volume: '100%', width: '100%' },
+    ];
+    return (
+      <Frame title="ALERTA // ALARM_ESCALATION" badge="OPENCV + CNN" footerLeft="DETECTOR & ALERTS ON SEPARATE THREADS" footerRight="FLASK + MJPEG STREAM">
+        <div className="flex items-center gap-1.5 text-[10px] text-[#A0A0A0] font-mono-code uppercase tracking-wider pb-2 border-b border-[#222222]">
+          <Bell className="w-3.5 h-3.5 text-[#C8FF00]" /> Escalating alarm (alarm volume per level)
+        </div>
+        <div className="space-y-2 font-mono-code text-xs">
+          {levels.map((l) => (
+            <div key={l.level} className="space-y-1">
+              <div className="flex justify-between text-[11px]">
+                <span className="text-[#F5F5F0]">
+                  {l.level} <span className="text-[#A0A0A0]">· {l.closed}</span>
+                </span>
+                <span className="text-[#C8FF00]">{l.volume}</span>
+              </div>
+              <div className="h-1.5 w-full bg-[#222222] rounded-full overflow-hidden">
+                <div className="h-full rounded-full bg-[#C8FF00]" style={{ width: l.width }} />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="grid grid-cols-2 gap-2 font-mono-code text-[10px] pt-1">
+          <div className="p-2 rounded bg-[#1A1A1A] border border-[#262626] text-[#A0A0A0]">
+            <Eye className="w-3 h-3 inline mr-1 text-[#C8FF00]" /> Per-driver calibration
+          </div>
+          <div className="p-2 rounded bg-[#1A1A1A] border border-[#262626] text-[#A0A0A0]">
+            <Eye className="w-3 h-3 inline mr-1 text-[#C8FF00]" /> Auto night mode (CLAHE)
+          </div>
+        </div>
+      </Frame>
+    );
+  }
+
+  // kyc
+  const endpoints = [
+    { method: 'POST', path: '/api/kyc/search', note: 'my part' },
+    { method: 'PUT', path: '/api/kyc/update/{id}', note: 'my part' },
+    { method: 'PUT', path: '/api/kyc/status/{id}', note: 'verify / reject' },
+    { method: 'GET', path: '/api/kyc/stats', note: 'dashboard' },
+  ];
+  return (
+    <Frame title="KYC_PORTAL // REST_API" badge="SPRING BOOT + ANGULAR" footerLeft="TEAM PROJECT" footerRight="400 / 404 / 409 JSON ERRORS">
+      <div className="flex items-center gap-1.5 text-[10px] text-[#A0A0A0] font-mono-code uppercase tracking-wider pb-2 border-b border-[#222222]">
+        <Server className="w-3.5 h-3.5 text-[#C8FF00]" /> Endpoints
+      </div>
+      <div className="space-y-1.5 font-mono-code text-xs">
+        {endpoints.map((e) => (
+          <div key={e.path} className="flex items-center justify-between p-2 rounded bg-[#1A1A1A] border border-[#262626]">
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-bold text-[#C8FF00] w-9">{e.method}</span>
+              <span className="text-[#F5F5F0] text-[11px]">{e.path}</span>
+            </div>
+            <span className={`text-[10px] ${e.note === 'my part' ? 'text-[#C8FF00]' : 'text-[#A0A0A0]'}`}>{e.note}</span>
+          </div>
+        ))}
+      </div>
+    </Frame>
   );
 };
