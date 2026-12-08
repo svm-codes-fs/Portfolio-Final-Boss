@@ -24,12 +24,20 @@ export const HeroVisual: React.FC<HeroVisualProps> = () => {
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
     camera.position.z = 4.5;
 
-    // Renderer
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance'
-    });
+    // Renderer. If WebGL is unavailable (hardware acceleration off, GPU
+    // blocklisted, lost context), skip the 3D visual instead of throwing:
+    // an uncaught error here unmounts the whole app and leaves a black page.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+    } catch (err) {
+      console.warn('HeroVisual: WebGL unavailable, skipping 3D visual.', err);
+      return;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
