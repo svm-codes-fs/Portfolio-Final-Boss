@@ -26,57 +26,80 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
     setTimeout(() => setCopied(false), 2200);
   };
 
+  // Web3Forms access key. It is public by design (Web3Forms keys are meant to sit in
+  // front-end code and only route mail to the owner's inbox). VITE_WEB3FORMS_ACCESS_KEY
+  // overrides it, e.g. to rotate the key from Vercel without a code change.
+  const WEB3FORMS_KEY: string =
+    import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '84b1b118-7b7a-408e-9078-47761170afb6';
+
+  // Each sender resolves true only when the service confirms delivery.
+  // Both services can answer HTTP 200 with { success: false }, so the JSON is checked too.
+  const sendViaWeb3Forms = async (): Promise<boolean> => {
+    if (!WEB3FORMS_KEY) return false;
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: `⚡ Portfolio Contact from ${formState.name}: ${formState.subject || 'General Inquiry'}`,
+        from_name: 'Portfolio contact form',
+        name: formState.name,
+        email: formState.email,
+        replyto: formState.email,
+        topic: formState.subject || 'Engineering Inquiry / Portfolio Message',
+        message: formState.message,
+      }),
+    });
+    const data = await res.json().catch(() => null);
+    return res.ok && data?.success === true;
+  };
+
+  const sendViaFormSubmit = async (): Promise<boolean> => {
+    const res = await fetch(`https://formsubmit.co/ajax/${PERSONAL_INFO.email}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        name: formState.name,
+        email: formState.email,
+        _replyto: formState.email,
+        _subject: `⚡ Portfolio Contact from ${formState.name}: ${formState.subject || 'General Inquiry'}`,
+        subject: formState.subject || 'Engineering Inquiry / Portfolio Message',
+        message: formState.message,
+        _template: 'table',
+        _captcha: 'false',
+      }),
+    });
+    const data = await res.json().catch(() => null);
+    return res.ok && (data?.success === true || data?.success === 'true');
+  };
+
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSending(true);
     setErrorMessage(null);
 
-    try {
-      // Send directly to sraj.coe@gmail.com via FormSubmit AJAX service
-      const response = await fetch(`https://formsubmit.co/ajax/${PERSONAL_INFO.email}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: formState.name,
-          email: formState.email,
-          _replyto: formState.email,
-          _subject: `⚡ Portfolio Contact from ${formState.name}: ${formState.subject || 'General Inquiry'}`,
-          subject: formState.subject || 'Engineering Inquiry / Portfolio Message',
-          message: formState.message,
-          _template: 'table',
-          _captcha: 'false',
-        }),
-      });
-
-      if (response.ok) {
-        setIsSuccess(true);
-        setFormState({ name: '', email: '', subject: '', message: '' });
-      } else {
-        // Fallback to opening mail client if direct fetch encounters issues
-        const mailtoUrl = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
-          formState.subject || `Inquiry from ${formState.name}`
-        )}&body=${encodeURIComponent(
-          `Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`
-        )}`;
-        window.location.href = mailtoUrl;
-        setIsSuccess(true);
+    let delivered = false;
+    for (const send of [sendViaWeb3Forms, sendViaFormSubmit]) {
+      try {
+        if (await send()) {
+          delivered = true;
+          break;
+        }
+      } catch (err) {
+        console.warn('Contact form: send attempt failed', err);
       }
-    } catch (err) {
-      console.warn('Direct submit fallback to mailto:', err);
-      // Fallback
-      const mailtoUrl = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
-        formState.subject || `Inquiry from ${formState.name}`
-      )}&body=${encodeURIComponent(
-        `Name: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`
-      )}`;
-      window.location.href = mailtoUrl;
-      setIsSuccess(true);
-    } finally {
-      setIsSending(false);
     }
+
+    if (delivered) {
+      setIsSuccess(true);
+      setFormState({ name: '', email: '', subject: '', message: '' });
+    } else {
+      // Keep what they typed so "Open in Gmail" can carry it over.
+      setErrorMessage(
+        "Couldn't send right now. Your message is still here. Use \"Open in Gmail\" or email me directly."
+      );
+    }
+    setIsSending(false);
   };
 
   const openGmailWeb = () => {
@@ -316,6 +339,26 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                     className="w-full px-4 py-3 rounded-lg bg-[#161616] border border-[#262626] text-[#F5F5F0] focus:border-[#C8FF00] focus:outline-none resize-none"
                   />
                 </div>
+
+                {errorMessage && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2 px-3 py-2.5 rounded-lg border border-red-500/30 bg-red-500/10 text-[11px] text-red-300"
+                  >
+                    <AlertCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+                    <div className="space-y-1.5">
+                      <p>{errorMessage}</p>
+                      <div className="flex flex-wrap gap-3">
+                        <button type="button" onClick={openGmailWeb} className="underline hover:text-[#C8FF00]">
+                          Open in Gmail
+                        </button>
+                        <button type="button" onClick={copyEmail} className="underline hover:text-[#C8FF00]">
+                          {copied ? 'Copied!' : `Copy ${PERSONAL_INFO.email}`}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
 
                 <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
                   <button
