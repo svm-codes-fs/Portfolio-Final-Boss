@@ -45,7 +45,7 @@ export const PROJECTS: Project[] = [
       { label: 'Test Coverage', value: '89%' }
     ],
     githubUrl: 'https://github.com/svm-codes-fs/PlaceIQ',
-    liveUrl: 'https://github.com/svm-codes-fs/PlaceIQ',
+    liveUrl: 'https://placeiq-svm.indiasouthcentral.cloudapp.azure.com',
     visualType: 'placeiq'
   },
   {
