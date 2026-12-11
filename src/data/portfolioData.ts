@@ -35,7 +35,8 @@ export const PROJECTS: Project[] = [
       'Implemented AI resume parsing with the Claude API (validated structured outputs) and semantic job matching with local embeddings in pgvector, reaching 0.95 precision@5 on a labelled synthetic set (0.89 skills-only); dropped an HNSW index after measuring only 0.26 recall under the per-college filter',
       'Designed async pipelines with Celery and Redis (resume parsing, interview scoring, bulk imports, scheduled offer expiry) with real-time Socket.IO notifications delivered from worker processes',
       'Profiled with EXPLAIN ANALYZE: composite indexes made the busiest admin query 38× faster and pagination cut an endpoint from 1,081 ms to 26 ms; load-tested with Locust on 5,000 students and 20,000 applications: 100 concurrent users at 47 req/s, p95 250 ms, zero errors',
-      '58 tests (89% coverage) run on SQLite and PostgreSQL in GitHub Actions CI on every push'
+      '58 tests (89% coverage) run on SQLite and PostgreSQL in GitHub Actions CI on every push',
+      'Deployed live on Azure with Docker Compose and Caddy (HTTPS); the sign-in page has one-click demo logins for a student and a placement-cell admin'
     ],
     architectureOverview: 'React + Vite SPA behind nginx → Flask API (JWT cookies, Socket.IO, per-college tenancy hooks) → PostgreSQL 16 + pgvector, with Celery workers on Redis calling the Claude API and local fastembed embeddings.',
     metrics: [
@@ -184,6 +185,16 @@ export const EXPERIENCES: Experience[] = [
 export const ACHIEVEMENTS: Achievement[] = [
   {
     number: '01',
+    place: 'MERIT',
+    title: 'MERIT SCHOLARSHIP — ₹3,12,000',
+    context: 'THAPAR INSTITUTE OF ENGINEERING AND TECHNOLOGY',
+    subcontext: 'AWARDED ON LATERAL-ENTRY ADMISSION TO B.E.',
+    year: '2025',
+    description: 'Merit scholarship of ₹3,12,000 from Thapar Institute, awarded on lateral-entry admission to the B.E. in Computer Engineering.',
+    tags: ['Scholarship', 'Merit', 'Thapar Institute', 'Lateral Entry']
+  },
+  {
+    number: '02',
     place: '02ND PLACE',
     title: 'DISTRICT LEVEL HACKATHON',
     context: 'MULTI-COLLEGE COMPETITIVE ENGINEERING HACKATHON',
@@ -193,7 +204,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     tags: ['Hackathon', 'Android', '2nd Place', 'Rapid Prototyping']
   },
   {
-    number: '02',
+    number: '03',
     place: 'CERTIFIED',
     title: 'AGENTIC AI FOUNDATIONS ASSOCIATE',
     context: 'ORACLE UNIVERSITY',
@@ -204,7 +215,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     link: 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=66578755EF293EBCAB385B4E29A875473005EC110011AAFF0149607F778F87EC'
   },
   {
-    number: '03',
+    number: '04',
     place: 'COMPLETED',
     title: 'AWS CLOUD FOUNDATIONS',
     context: 'AWS ACADEMY — AMAZON WEB SERVICES',
