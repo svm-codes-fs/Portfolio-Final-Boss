@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/placeiq",
+      "destination": "https://placeiq-svm.indiasouthcentral.cloudapp.azure.com",
+      "permanent": false
+    }
+  ]
+}
