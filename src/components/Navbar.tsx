@@ -140,14 +140,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenContact }) =
         <div className="fixed inset-0 z-40 bg-[#090909]/95 backdrop-blur-xl md:hidden flex flex-col justify-between p-8 pt-28">
           <div className="flex flex-col gap-6">
             <div className="font-mono-code text-[11px] text-[#A0A0A0] tracking-widest uppercase border-b border-[#1F1F1F] pb-3">
-              // NAVIGATION DIRECTORY
+              MENU
             </div>
             {[
-              { id: 'work', label: '01 / WORK', desc: 'Selected Engineering Projects' },
-              { id: 'about', label: '02 / ABOUT', desc: 'Background & Philosophy' },
-              { id: 'experience', label: '03 / EXPERIENCE', desc: 'Industry & Engineering Timeline' },
+              { id: 'work', label: '01 / WORK', desc: 'Projects' },
+              { id: 'about', label: '02 / ABOUT', desc: 'Background' },
+              { id: 'experience', label: '03 / EXPERIENCE', desc: 'Internship' },
               { id: 'what-i-build', label: '04 / DOMAINS', desc: 'Backend, Data, Real-Time' },
-              { id: 'skills', label: '05 / SKILLS', desc: 'Languages, Frameworks, Systems' },
+              { id: 'skills', label: '05 / SKILLS', desc: 'Languages and tools' },
               { id: 'contact', label: '06 / CONTACT', desc: 'Get in Touch' },
             ].map((item) => (
               <button

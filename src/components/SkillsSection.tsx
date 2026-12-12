@@ -12,7 +12,7 @@ export const SkillsSection: React.FC = () => {
         <div className="flex items-center gap-3 font-mono-code text-xs text-[#A0A0A0] uppercase tracking-widest mb-8 sm:mb-10">
           <span className="text-[#C8FF00] font-bold">08</span>
           <span className="text-[#2A2A2A]">/</span>
-          <span className="text-[#F5F5F0]">TECHNICAL INVENTORY</span>
+          <span className="text-[#F5F5F0]">TOOLS</span>
           <div className="h-[1px] flex-1 bg-[#1F1F1F] ml-4" />
         </div>
 
@@ -35,7 +35,7 @@ export const SkillsSection: React.FC = () => {
                   {cat.category}
                 </span>
                 <span className="text-[10px] text-[#A0A0A0]/40">
-                  // {String(idx + 1).padStart(2, '0')}
+                  {String(idx + 1).padStart(2, '0')}
                 </span>
               </div>
 
@@ -66,16 +66,6 @@ export const SkillsSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Engineering Philosophy Footnote */}
-        <div className="mt-16 pt-8 border-t border-[#1F1F1F] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 font-mono-code text-xs text-[#A0A0A0]">
-          <div>
-            <span className="text-[#C8FF00]">● </span>
-            <span>SYSTEM FOCUS: DATA STRUCTURES · OBJECT-ORIENTED DESIGN · CLEAN ARCHITECTURE</span>
-          </div>
-          <span className="text-[11px] text-[#A0A0A0]/60 uppercase">
-            ORACLE AGENTIC AI FOUNDATIONS ASSOCIATE
-          </span>
-        </div>
       </div>
     </section>
   );

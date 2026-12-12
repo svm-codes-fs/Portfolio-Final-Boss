@@ -14,8 +14,8 @@ export const PERSONAL_INFO = {
   academicInstitution: 'Thapar Institute of Engineering & Technology',
   resumeUrl: 'https://drive.google.com/file/d/1GyRddfBDi_IVKZYXZAA0RAliM8F8oW56/view?usp=sharing',
   resumeDownloadUrl: 'https://drive.google.com/uc?export=download&id=1GyRddfBDi_IVKZYXZAA0RAliM8F8oW56',
-  statement: 'I LIKE TURNING MESSY PROBLEMS INTO SOFTWARE THAT ACTUALLY WORKS.',
-  bio: "I'm Shivam Raj, a Computer Engineering undergraduate at Thapar Institute of Engineering and Technology (Batch of 2028). I'm backend-focused: I build and measure production-style systems — multi-tenant Flask/PostgreSQL APIs, query tuning, background workers and real-time pipelines — and I've also shipped Android features in an industry internship.",
+  statement: 'MOSTLY BACKEND: APIS, DATABASES AND THE JOBS THAT RUN BEHIND THEM.',
+  bio: "I'm Shivam, a Computer Engineering student at Thapar Institute, graduating in 2028. Most of what I build is backend work: Flask and PostgreSQL APIs, query tuning, background jobs with Celery, and real-time pipelines. Before Thapar I interned as an Android developer and shipped features to a live app.",
 };
 
 export const PROJECTS: Project[] = [
@@ -88,7 +88,7 @@ export const PROJECTS: Project[] = [
     category: 'Java Backend & Web (Team)',
     year: '2026',
     tags: ['Java', 'Spring Boot', 'Spring Data JPA', 'Angular', 'H2'],
-    role: 'Team Member — Search, Update & Activity Log',
+    role: 'Team Member (Search, Update, Activity Log)',
     highlights: [
       'Built the KYC search: a Spring Data JPA query matching ID type, ID number, date of birth and case-insensitive name, with optional gender and last-name filters, plus the Angular search page',
       'Built the update-KYC flow: a PUT endpoint and an Angular form that opens pre-filled from the records table; fixed a bug where the name prefix was dropped on update',
@@ -111,7 +111,7 @@ export const PROJECTS: Project[] = [
     title: 'LOANLENS',
     subtitle: 'Loan Approval Prediction System',
     tagline: 'End-to-end machine-learning workflow served as a live web app.',
-    description: 'Built an end-to-end ML workflow on applicant data — cleaning, missing-value handling, categorical encoding and model training — and served the trained model through a Flask web app that returns a prediction in real time.',
+    description: 'An ML workflow on loan applicant data (cleaning, missing values, categorical encoding, model training), with the trained model served through a Flask web app that returns a prediction as you submit the form.',
     category: 'Machine Learning & Web',
     year: '2024',
     tags: ['Python', 'Pandas', 'scikit-learn', 'Flask', 'HTML / CSS'],
@@ -143,7 +143,7 @@ export const PROJECTS: Project[] = [
     year: '2024',
     tags: ['Java', 'Android SDK', 'Firebase Auth', 'Cloud Firestore', 'Firebase Storage'],
     role: 'Team Lead',
-    featuredAward: '2ND PLACE — DISTRICT LEVEL HACKATHON',
+    featuredAward: '2ND PLACE, DISTRICT-LEVEL HACKATHON',
     featuredAwardYear: '2024',
     highlights: [
       'Led a 3-person team building a role-based Android app (student, teacher, HOD, admin), each with its own dashboard',
@@ -167,7 +167,7 @@ export const PROJECTS: Project[] = [
 export const EXPERIENCES: Experience[] = [
   {
     year: '2024',
-    period: 'June 2024 — July 2024',
+    period: 'June 2024 - July 2024',
     role: 'Android Application Development Intern',
     company: 'Code Infosystem Pvt. Ltd.',
     locationType: 'On-site',
@@ -186,7 +186,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     number: '01',
     place: 'MERIT',
-    title: 'MERIT SCHOLARSHIP — ₹3,12,000',
+    title: 'MERIT SCHOLARSHIP: ₹3,12,000',
     context: 'THAPAR INSTITUTE OF ENGINEERING AND TECHNOLOGY',
     subcontext: 'AWARDED ON LATERAL-ENTRY ADMISSION TO B.E.',
     year: '2025',
@@ -195,13 +195,13 @@ export const ACHIEVEMENTS: Achievement[] = [
   },
   {
     number: '02',
-    place: '02ND PLACE',
+    place: '2ND PLACE',
     title: 'DISTRICT LEVEL HACKATHON',
-    context: 'MULTI-COLLEGE COMPETITIVE ENGINEERING HACKATHON',
-    subcontext: 'PRESENTPLUS — ANDROID ATTENDANCE MANAGEMENT SYSTEM',
+    context: 'MULTI-COLLEGE HACKATHON',
+    subcontext: 'PROJECT: PRESENTPLUS (ANDROID ATTENDANCE APP)',
     year: '2024',
-    description: '2nd place at a district-level, multi-college hackathon with PresentPlus — a role-based Android attendance app (Java, Firebase) built by a 3-person team I led.',
-    tags: ['Hackathon', 'Android', '2nd Place', 'Rapid Prototyping']
+    description: '2nd place at a district-level hackathon with teams from several colleges. We built PresentPlus, a role-based Android attendance app in Java and Firebase. I led the team of three.',
+    tags: ['Hackathon', 'Android', 'Team Lead']
   },
   {
     number: '03',
@@ -210,34 +210,34 @@ export const ACHIEVEMENTS: Achievement[] = [
     context: 'ORACLE UNIVERSITY',
     subcontext: 'CREDENTIAL ID: 330498011AAI26OFA',
     year: '2026',
-    description: 'Oracle Certified Foundations Associate — Agentic AI: a foundations-level certification in agentic AI concepts.',
-    tags: ['Oracle', 'Agentic AI', 'Certification', 'AI Systems'],
+    description: 'Passed Oracle’s foundations-level certification exam on agentic AI.',
+    tags: ['Oracle', 'Agentic AI', 'Certification'],
     link: 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=66578755EF293EBCAB385B4E29A875473005EC110011AAFF0149607F778F87EC'
   },
   {
     number: '04',
     place: 'COMPLETED',
     title: 'AWS CLOUD FOUNDATIONS',
-    context: 'AWS ACADEMY — AMAZON WEB SERVICES',
-    subcontext: 'AWS ACADEMY GRADUATE — CLOUD FOUNDATIONS (CREDLY)',
+    context: 'AWS ACADEMY (AMAZON WEB SERVICES)',
+    subcontext: 'CREDLY BADGE: AWS ACADEMY GRADUATE, CLOUD FOUNDATIONS',
     year: '2026',
-    description: 'Completed AWS Academy Cloud Foundations, covering core AWS services (EC2, S3, VPC, IAM, RDS), cloud architecture and security fundamentals, the shared responsibility model, and cloud pricing and support.',
-    tags: ['AWS', 'Cloud Computing', 'Training Badge', 'Cloud Architecture'],
+    description: 'Completed the AWS Academy Cloud Foundations course: core services (EC2, S3, VPC, IAM, RDS), security basics and pricing.',
+    tags: ['AWS', 'Cloud', 'Training Badge'],
     link: 'https://www.credly.com/badges/47201e1f-6c8e-4621-8ed1-cbfdc0348895'
   }
 ];
 
 export const EDUCATIONS: Education[] = [
   {
-    period: '2025 — 2028 (Expected)',
-    degree: 'Bachelor of Engineering — Computer Engineering',
+    period: '2025 - 2028 (expected)',
+    degree: 'Bachelor of Engineering, Computer Engineering',
     institution: 'Thapar Institute of Engineering and Technology',
     location: 'Patiala, Punjab, India',
     status: 'In Progress',
-    details: 'Focus on Data Structures, Algorithms, Systems Architecture, Computer Networks, Operating Systems & Advanced Software Engineering.'
+    details: 'Joined through lateral entry after the diploma. Coursework includes data structures, algorithms, operating systems, computer networks and DBMS.'
   },
   {
-    period: '2022 — 2025',
+    period: '2022 - 2025',
     degree: 'Diploma in Computer Engineering',
     institution: 'Bajaj Chandrapur Polytechnic',
     location: 'India',
@@ -250,22 +250,22 @@ export const WHAT_I_BUILD: BuildDomain[] = [
   {
     number: '01',
     title: 'BACKEND & API DEVELOPMENT',
-    tagline: 'REST APIs that are tested, measured and multi-tenant safe.',
+    tagline: 'REST APIs with tests, background jobs and per-college data isolation.',
     description: 'Designing REST APIs in Flask and Spring Boot with request validation, clean error responses, background workers (Celery + Redis) and live updates over Socket.IO.',
     capabilities: ['Flask & Spring Boot REST APIs', 'Celery / Redis Background Jobs', 'Multi-Tenant Data Isolation', 'pytest & CI on Every Push']
   },
   {
     number: '02',
     title: 'DATABASES & PERFORMANCE',
-    tagline: 'Schemas and queries tuned with real measurements.',
-    description: 'Designing PostgreSQL schemas, adding indexes only where EXPLAIN ANALYZE shows they help, fixing N+1 queries, and load-testing with Locust before calling something fast.',
+    tagline: 'Indexes and query fixes checked with EXPLAIN ANALYZE.',
+    description: 'Designing PostgreSQL schemas, adding indexes only where EXPLAIN ANALYZE shows they help, fixing N+1 queries, and load-testing with Locust.',
     capabilities: ['PostgreSQL & pgvector', 'Indexing & Query Tuning', 'N+1 Fixes & Pagination', 'Load Testing (Locust)']
   },
   {
     number: '03',
     title: 'REAL-TIME SYSTEMS',
-    tagline: 'Live pipelines that keep running while I/O happens elsewhere.',
-    description: 'Building real-time pipelines with separate worker threads, shared state under locks, live video streaming and alerting — as in Alerta’s camera-to-dashboard pipeline.',
+    tagline: 'Pipelines where slow I/O runs on its own thread.',
+    description: 'Building real-time pipelines with separate worker threads, shared state under locks, live video streaming and alerting, as in Alerta’s camera-to-dashboard pipeline.',
     capabilities: ['Multithreading', 'OpenCV Pipelines', 'MJPEG Streaming', 'Alerting with Cooldowns']
   },
   {

@@ -197,9 +197,6 @@ export const HeroVisual: React.FC<HeroVisualProps> = () => {
         <div className="w-[300px] h-[1px] bg-gradient-to-r from-transparent via-[#C8FF00] to-transparent" />
         <div className="h-[300px] w-[1px] bg-gradient-to-b from-transparent via-[#C8FF00] to-transparent absolute" />
       </div>
-      <div className="absolute bottom-4 left-4 font-mono-code text-[9px] text-[#A0A0A0]/40 tracking-widest uppercase">
-        SYS.GEOMETRY // 3D_WIREFRAME_NODE
-      </div>
     </div>
   );
 };

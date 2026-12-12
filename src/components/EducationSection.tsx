@@ -12,7 +12,7 @@ export const EducationSection: React.FC = () => {
         <div className="flex items-center gap-3 font-mono-code text-xs text-[#A0A0A0] uppercase tracking-widest mb-8 sm:mb-10">
           <span className="text-[#C8FF00] font-bold">06</span>
           <span className="text-[#2A2A2A]">/</span>
-          <span className="text-[#F5F5F0]">ACADEMIC FOUNDATION</span>
+          <span className="text-[#F5F5F0]">DEGREE & DIPLOMA</span>
           <div className="h-[1px] flex-1 bg-[#1F1F1F] ml-4" />
         </div>
 
@@ -38,7 +38,7 @@ export const EducationSection: React.FC = () => {
                   STATUS: {edu.status}
                 </span>
                 <span className="text-[11px] text-[#A0A0A0]/60 uppercase tracking-wider block mt-2">
-                  // {edu.location}
+                  {edu.location}
                 </span>
               </div>
 

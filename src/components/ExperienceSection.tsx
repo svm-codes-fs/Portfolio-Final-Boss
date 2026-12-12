@@ -13,7 +13,7 @@ export const ExperienceSection: React.FC = () => {
         <div className="flex items-center gap-3 font-mono-code text-xs text-[#A0A0A0] uppercase tracking-widest mb-8 sm:mb-10">
           <span className="text-[#C8FF00] font-bold">04</span>
           <span className="text-[#2A2A2A]">/</span>
-          <span className="text-[#F5F5F0]">INDUSTRY ENGINEERING EXPERIENCE</span>
+          <span className="text-[#F5F5F0]">INTERNSHIP</span>
           <div className="h-[1px] flex-1 bg-[#1F1F1F] ml-4" />
         </div>
 
@@ -39,7 +39,7 @@ export const ExperienceSection: React.FC = () => {
                   {exp.period}
                 </span>
                 <span className="text-[11px] text-[#A0A0A0]/60 uppercase tracking-widest block mt-2">
-                  // {exp.locationType}
+                  {exp.locationType}
                 </span>
               </div>
 

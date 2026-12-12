@@ -84,35 +84,35 @@ export default function App() {
 
       {/* Main Page Flow */}
       <main className="relative z-10 flex flex-col w-full print:hidden">
-        {/* 01 — Cinematic Hero Opening Scene */}
+        {/* 01 Hero */}
         <Hero onOpenContact={handleOpenContact} />
 
-        {/* 02 — Editorial About & Personal Profile */}
+        {/* 02 About */}
         <AboutSection />
 
-        {/* 03 — Selected Work Case Studies */}
+        {/* 03 Projects */}
         <SelectedWork />
 
-        {/* 04 — Industry Engineering Experience */}
+        {/* 04 Experience */}
         <ExperienceSection />
 
-        {/* 05 — Hackathon Honors & Certifications */}
+        {/* 05 Achievements */}
         <AchievementsSection />
 
-        {/* 06 — Academic Education Foundation */}
+        {/* 06 Education */}
         <EducationSection />
 
-        {/* 07 — What I Build Capability Rows */}
+        {/* 07 What I build */}
         <WhatIBuildSection />
 
-        {/* 08 — Editorial Technical Inventory Skills */}
+        {/* 08 Skills */}
         <SkillsSection />
 
-        {/* 09 — Cinematic Contact Finale */}
+        {/* 09 Contact */}
         <ContactSection onOpenResume={handleOpenResume} />
       </main>
 
-      {/* 10 — Minimal Footer */}
+      {/* 10 Footer */}
       <div className="print:hidden">
         <Footer />
       </div>

@@ -37,7 +37,7 @@ export const Footer: React.FC = () => {
               {PERSONAL_INFO.name}
             </span>
             <span className="text-[11px] text-[#A0A0A0] uppercase tracking-widest mt-0.5 block">
-              COMPUTER ENGINEER · SOFTWARE DEVELOPER · THAPAR INSTITUTE
+              COMPUTER ENGINEERING STUDENT · THAPAR INSTITUTE
             </span>
           </div>
 
@@ -80,7 +80,7 @@ export const Footer: React.FC = () => {
             </span>
             <span className="text-[#262626]">|</span>
             <span className="text-[#A0A0A0]/80 uppercase tracking-widest">
-              DESIGNED + ENGINEERED WITH PRECISION.
+              BUILT WITH REACT, TAILWIND AND THREE.JS
             </span>
           </div>
 

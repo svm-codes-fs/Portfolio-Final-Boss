@@ -125,17 +125,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
         <div className="flex items-center gap-3 font-mono-code text-xs text-[#A0A0A0] uppercase tracking-widest mb-8 sm:mb-10">
           <span className="text-[#C8FF00] font-bold">09</span>
           <span className="text-[#2A2A2A]">/</span>
-          <span className="text-[#F5F5F0]">INITIATE COLLABORATION</span>
+          <span className="text-[#F5F5F0]">CONTACT</span>
           <div className="h-[1px] flex-1 bg-[#1F1F1F] ml-4" />
         </div>
 
         {/* Main Dramatic Headline */}
         <div className="mb-8 sm:mb-10 max-w-full overflow-hidden">
           <h2 className="font-headline text-3xl sm:text-5xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem] font-black text-[#ECE7DE] tracking-tight leading-[0.95] uppercase select-none break-words">
-            <span className="block">LET'S</span>
-            <span className="block text-outline-white ml-2 sm:ml-6 lg:ml-10">BUILD</span>
+            <span className="block">GET</span>
+            <span className="block text-outline-white ml-2 sm:ml-6 lg:ml-10">IN</span>
             <span className="block text-[#ECE7DE] hover:text-[#C8FF00] transition-colors">
-              SOMETHING.
+              TOUCH.
             </span>
           </h2>
         </div>
@@ -145,10 +145,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
           {/* Left Narrative */}
           <div className="lg:col-span-6 space-y-4 sm:space-y-6">
             <p className="font-display text-lg sm:text-2xl md:text-3xl text-[#F5F5F0] font-medium leading-snug">
-              Have an interesting project, internship opportunity, or technical problem worth solving?
+              Hiring for a Summer 2027 internship, or working on something you want help with?
             </p>
             <p className="text-sm sm:text-base text-[#A0A0A0] leading-relaxed">
-              I am actively seeking software engineering internships and collaborative technical roles where I can contribute to backend, data and full-stack engineering.
+              I’m looking for software engineering internships, mainly backend and data work. Email is the quickest way to reach me, or use the form.
             </p>
 
             {/* Quick Email Copy Chip */}
@@ -166,11 +166,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                 <span>{copied ? 'EMAIL COPIED TO CLIPBOARD' : PERSONAL_INFO.email}</span>
               </button>
 
-              <span className="text-[#A0A0A0]/40 hidden sm:inline">|</span>
-
-              <span className="text-[#A0A0A0] text-xs">
-                RESPONSE TIME: &lt; 24 HOURS
-              </span>
             </div>
           </div>
 
@@ -181,7 +176,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
               data-cursor="cta"
               className="group relative w-full sm:w-auto px-6 sm:px-10 py-4 sm:py-6 rounded-2xl bg-[#C8FF00] text-[#090909] font-headline font-extrabold text-lg sm:text-xl uppercase tracking-wider flex items-center justify-between sm:justify-center gap-5 shadow-[0_10px_40px_rgba(200,255,0,0.18)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             >
-              <span>START A CONVERSATION</span>
+              <span>SEND A MESSAGE</span>
               <div className="w-9 h-9 rounded-full bg-[#090909] text-[#C8FF00] flex items-center justify-center transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">
                 <ArrowUpRight className="w-4 h-4" />
               </div>
@@ -231,10 +226,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
             <div className="flex items-center justify-between border-b border-[#222222] pb-4 mb-6">
               <div>
                 <span className="font-mono-code text-[10px] text-[#C8FF00] uppercase tracking-widest">
-                  // DISPATCH DIRECT TRANSMISSION
+                  CONTACT FORM
                 </span>
                 <h3 className="font-headline text-2xl font-bold text-[#F5F5F0] uppercase">
-                  INITIATE MESSAGE
+                  SEND A MESSAGE
                 </h3>
               </div>
               <button
@@ -252,10 +247,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                 </div>
                 <div className="space-y-1.5">
                   <h4 className="text-[#F5F5F0] font-headline font-bold text-lg uppercase tracking-wide">
-                    MESSAGE DISPATCHED!
+                    MESSAGE SENT
                   </h4>
                   <p className="text-xs text-[#A0A0A0] max-w-xs mx-auto">
-                    Your message has been sent directly to <span className="text-[#C8FF00] font-semibold">{PERSONAL_INFO.email}</span>. I'll get back to you shortly!
+                    It went to <span className="text-[#C8FF00] font-semibold">{PERSONAL_INFO.email}</span>. I’ll reply by email.
                   </p>
                 </div>
 
@@ -267,7 +262,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                     }}
                     className="px-6 py-2.5 rounded-full bg-[#1A1A1A] border border-[#333] text-xs text-[#F5F5F0] hover:border-[#C8FF00] transition-colors"
                   >
-                    CLOSE WINDOW
+                    CLOSE
                   </button>
                   <button
                     onClick={openGmailWeb}
@@ -281,7 +276,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
             ) : (
               <form onSubmit={handleFormSubmit} className="space-y-4 font-mono-code text-xs">
                 <div className="flex items-center justify-between pb-1 border-b border-white/5 text-[11px] text-[#A0A0A0]">
-                  <span>DELIVERY DESTINATION:</span>
+                  <span>SENDS TO:</span>
                   <span className="text-[#C8FF00] font-semibold">{PERSONAL_INFO.email}</span>
                 </div>
 
@@ -294,7 +289,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                     required
                     value={formState.name}
                     onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                    placeholder="e.g. Hiring Team / Engineer"
+                    placeholder="Your name"
                     className="w-full px-4 py-3 rounded-lg bg-[#161616] border border-[#262626] text-[#F5F5F0] focus:border-[#C8FF00] focus:outline-none"
                   />
                 </div>
@@ -321,7 +316,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                     type="text"
                     value={formState.subject}
                     onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
-                    placeholder="Software Engineering Internship / Full-Stack Role"
+                    placeholder="e.g. Summer 2027 internship"
                     className="w-full px-4 py-3 rounded-lg bg-[#161616] border border-[#262626] text-[#F5F5F0] focus:border-[#C8FF00] focus:outline-none"
                   />
                 </div>
@@ -335,7 +330,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                     required
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    placeholder="Tell me about your team, role requirements, or project details..."
+                    placeholder="What’s it about?"
                     className="w-full px-4 py-3 rounded-lg bg-[#161616] border border-[#262626] text-[#F5F5F0] focus:border-[#C8FF00] focus:outline-none resize-none"
                   />
                 </div>
@@ -378,7 +373,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
                     {isSending ? (
                       <>
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>DISPATCHING...</span>
+                        <span>SENDING...</span>
                       </>
                     ) : (
                       <>

@@ -56,7 +56,7 @@ const BeforeAfter: React.FC<{ label: string; before: string; after: string; gain
 export const ProjectMockupVisual: React.FC<ProjectMockupVisualProps> = ({ type }) => {
   if (type === 'placeiq') {
     return (
-      <Frame title="PLACEIQ // BENCHMARKS" badge="MEASURED" footerLeft="SOURCE: BENCHMARKS.MD IN REPO" footerRight="EXPLAIN ANALYZE + LOCUST">
+      <Frame title="PLACEIQ · BENCHMARKS" badge="MEASURED" footerLeft="SOURCE: BENCHMARKS.MD IN REPO" footerRight="EXPLAIN ANALYZE + LOCUST">
         <div className="flex items-center gap-1.5 text-[10px] text-[#A0A0A0] font-mono-code uppercase tracking-wider pb-2 border-b border-[#222222]">
           <Gauge className="w-3.5 h-3.5 text-[#C8FF00]" /> Before → after optimisation
         </div>
@@ -90,7 +90,7 @@ export const ProjectMockupVisual: React.FC<ProjectMockupVisualProps> = ({ type }
       { level: 'LEVEL 3', closed: 'Eyes closed 3 s', volume: '100%', width: '100%' },
     ];
     return (
-      <Frame title="ALERTA // ALARM_ESCALATION" badge="OPENCV + CNN" footerLeft="DETECTOR & ALERTS ON SEPARATE THREADS" footerRight="FLASK + MJPEG STREAM">
+      <Frame title="ALERTA · ALARM LEVELS" badge="OPENCV + CNN" footerLeft="DETECTOR & ALERTS ON SEPARATE THREADS" footerRight="FLASK + MJPEG STREAM">
         <div className="flex items-center gap-1.5 text-[10px] text-[#A0A0A0] font-mono-code uppercase tracking-wider pb-2 border-b border-[#222222]">
           <Bell className="w-3.5 h-3.5 text-[#C8FF00]" /> Escalating alarm (alarm volume per level)
         </div>
@@ -125,7 +125,7 @@ export const ProjectMockupVisual: React.FC<ProjectMockupVisualProps> = ({ type }
     const inputs = ['Income', 'Education', 'Employment', 'Loan amount', 'Loan term', 'Marital status', 'Property area', 'Credit history'];
     const steps = ['Clean & fill missing', 'Encode categories', 'Logistic Regression', 'Approve / Reject'];
     return (
-      <Frame title="LOANLENS // ML_PIPELINE" badge="FLASK + SCIKIT-LEARN" footerLeft="LR VS RANDOM FOREST COMPARED" footerRight="LIVE DEMO ON VERCEL">
+      <Frame title="LOANLENS · PIPELINE" badge="FLASK + SCIKIT-LEARN" footerLeft="LR VS RANDOM FOREST COMPARED" footerRight="LIVE DEMO ON VERCEL">
         <div className="flex items-center gap-1.5 text-[10px] text-[#A0A0A0] font-mono-code uppercase tracking-wider pb-2 border-b border-[#222222]">
           <Database className="w-3.5 h-3.5 text-[#C8FF00]" /> Applicant inputs
         </div>
@@ -156,7 +156,7 @@ export const ProjectMockupVisual: React.FC<ProjectMockupVisualProps> = ({ type }
       { role: 'ADMIN', does: 'Admin dashboard & notifications' },
     ];
     return (
-      <Frame title="PRESENTPLUS // ANDROID" badge="JAVA + FIREBASE" footerLeft="TEAM OF 3 · DIPLOMA CAPSTONE" footerRight="2ND PLACE · DISTRICT HACKATHON">
+      <Frame title="PRESENTPLUS · ROLES" badge="JAVA + FIREBASE" footerLeft="TEAM OF 3 · DIPLOMA CAPSTONE" footerRight="2ND PLACE · DISTRICT HACKATHON">
         <div className="flex items-center gap-1.5 text-[10px] text-[#A0A0A0] font-mono-code uppercase tracking-wider pb-2 border-b border-[#222222]">
           <Users className="w-3.5 h-3.5 text-[#C8FF00]" /> One dashboard per role
         </div>
@@ -180,7 +180,7 @@ export const ProjectMockupVisual: React.FC<ProjectMockupVisualProps> = ({ type }
     { method: 'GET', path: '/api/kyc/stats', note: 'dashboard' },
   ];
   return (
-    <Frame title="KYC_PORTAL // REST_API" badge="SPRING BOOT + ANGULAR" footerLeft="TEAM PROJECT" footerRight="400 / 404 / 409 JSON ERRORS">
+    <Frame title="KYC PORTAL · REST API" badge="SPRING BOOT + ANGULAR" footerLeft="TEAM PROJECT" footerRight="400 / 404 / 409 JSON ERRORS">
       <div className="flex items-center gap-1.5 text-[10px] text-[#A0A0A0] font-mono-code uppercase tracking-wider pb-2 border-b border-[#222222]">
         <Server className="w-3.5 h-3.5 text-[#C8FF00]" /> Endpoints
       </div>

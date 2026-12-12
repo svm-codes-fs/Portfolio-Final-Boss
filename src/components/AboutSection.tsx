@@ -13,7 +13,7 @@ export const AboutSection: React.FC = () => {
         <div className="flex items-center gap-3 font-mono-code text-xs text-[#A0A0A0] uppercase tracking-widest mb-8 sm:mb-10">
           <span className="text-[#C8FF00] font-bold">02</span>
           <span className="text-[#2A2A2A]">/</span>
-          <span className="text-[#F5F5F0]">ABOUT & PHILOSOPHY</span>
+          <span className="text-[#F5F5F0]">ABOUT</span>
           <div className="h-[1px] flex-1 bg-[#1F1F1F] ml-4" />
         </div>
 
@@ -32,10 +32,10 @@ export const AboutSection: React.FC = () => {
               {PERSONAL_INFO.bio}
             </p>
             <p>
-              I care about <strong className="text-[#F5F5F0] font-semibold">measuring before claiming</strong>. In PlaceIQ I profiled queries with EXPLAIN ANALYZE, kept indexes only where they changed the plan, dropped one that measured badly, and load-tested before calling anything fast.
+              On PlaceIQ I spent most of my time on performance. I profiled the slow queries with EXPLAIN ANALYZE, added indexes where the query plan improved, removed an HNSW index after it returned poor results under the per-college filter, and load-tested with Locust. The numbers are in the repo’s BENCHMARKS.md.
             </p>
             <p>
-              Currently pursuing a Bachelor of Engineering in Computer Engineering at <span className="text-[#F5F5F0]">Thapar Institute of Engineering and Technology</span> (Patiala), after a 3-year Polytechnic diploma in Computer Engineering, where I led a 3-person team to 2nd place at a district-level hackathon and shipped Android features during an industry internship.
+              I joined the B.E. at <span className="text-[#F5F5F0]">Thapar Institute of Engineering and Technology</span> (Patiala) through lateral entry, after a 3-year diploma in Computer Engineering. During the diploma I led a team of three to 2nd place at a district-level hackathon.
             </p>
 
             {/* Oracle Certification Verification Pill */}
@@ -46,7 +46,7 @@ export const AboutSection: React.FC = () => {
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
                   <span className="font-mono-code text-xs font-semibold text-[#F5F5F0] uppercase tracking-wider">
-                    ORACLE CERTIFIED FOUNDATIONS ASSOCIATE — AGENTIC AI
+                    ORACLE CERTIFIED FOUNDATIONS ASSOCIATE (AGENTIC AI)
                   </span>
                   <span className="font-mono-code text-[10px] text-[#C8FF00] px-1.5 py-0.5 rounded bg-[#C8FF00]/15">
                     2026
@@ -63,14 +63,14 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-5 flex flex-col gap-8">
             <div className="border-t lg:border-t-0 lg:border-l border-[#1F1F1F] pt-8 lg:pt-0 lg:pl-10 flex flex-col gap-6 font-mono-code">
               <span className="text-xs text-[#C8FF00] uppercase tracking-widest">
-                // TECHNICAL ATTRIBUTES
+                AT A GLANCE
               </span>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
                 {[
                   { label: 'LOCATION', value: 'PATIALA, INDIA', tag: 'ON-SITE & REMOTE' },
                   { label: 'ACADEMIC', value: 'B.E. COMPUTER ENG.', tag: 'THAPAR INSTITUTE' },
-                  { label: 'CORE SPECIALTY', value: 'BACKEND & APIS', tag: 'FLASK · SPRING BOOT' },
+                  { label: 'FOCUS', value: 'BACKEND & APIS', tag: 'FLASK · SPRING BOOT' },
                   { label: 'DATA', value: 'POSTGRESQL & PGVECTOR', tag: 'QUERY TUNING' },
                   { label: 'REAL-TIME', value: 'OPENCV & THREADS', tag: 'LIVE PIPELINES' },
                   { label: 'FRONTEND & MOBILE', value: 'REACT · ANGULAR · ANDROID', tag: 'JAVA & TS' },

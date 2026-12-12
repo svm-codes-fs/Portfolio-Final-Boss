@@ -19,7 +19,7 @@ export const WhatIBuildSection: React.FC = () => {
         <div className="flex items-center gap-3 font-mono-code text-xs text-[#A0A0A0] uppercase tracking-widest mb-8 sm:mb-10">
           <span className="text-[#C8FF00] font-bold">07</span>
           <span className="text-[#2A2A2A]">/</span>
-          <span className="text-[#F5F5F0]">ENGINEERING CAPABILITIES</span>
+          <span className="text-[#F5F5F0]">FOCUS AREAS</span>
           <div className="h-[1px] flex-1 bg-[#1F1F1F] ml-4" />
         </div>
 
@@ -28,7 +28,7 @@ export const WhatIBuildSection: React.FC = () => {
             WHAT I BUILD
           </h2>
           <p className="font-mono-code text-xs sm:text-sm text-[#A0A0A0] mt-2">
-            Core architectural disciplines & system capabilities.
+            The kinds of work I’ve done so far, and what I used for it.
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export const WhatIBuildSection: React.FC = () => {
                 {isExpanded && (
                   <div className="px-4 sm:px-6 pb-8 pt-2 grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fadeIn font-mono-code">
                     <div className="lg:col-span-3 text-xs text-[#C8FF00] uppercase tracking-widest">
-                      // CORE SPECIFICATION
+                      DETAILS
                     </div>
                     <div className="lg:col-span-9 flex flex-col gap-4 font-sans">
                       <p className="text-sm sm:text-base text-[#F5F5F0] leading-relaxed">

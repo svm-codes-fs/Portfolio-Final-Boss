@@ -100,14 +100,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         <div className="space-y-6 text-[#A0A0A0] leading-relaxed text-sm sm:text-base border-b border-[#222222] pb-8 mb-8">
           <div>
             <h3 className="font-mono-code text-xs text-[#C8FF00] uppercase tracking-widest mb-2">
-              // ARCHITECTURAL OVERVIEW
+              ARCHITECTURE
             </h3>
             <p className="text-[#F5F5F0]">{project.description}</p>
           </div>
 
           <div>
             <h3 className="font-mono-code text-xs text-[#C8FF00] uppercase tracking-widest mb-3">
-              // KEY ENGINEERING HIGHLIGHTS
+              WHAT I DID
             </h3>
             <ul className="space-y-2.5">
               {project.highlights.map((item, idx) => (
@@ -122,7 +122,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           {/* Tags */}
           <div className="pt-2">
             <h3 className="font-mono-code text-xs text-[#A0A0A0] uppercase tracking-widest mb-2">
-              // APPLIED TECHNOLOGIES
+              STACK
             </h3>
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag, idx) => (

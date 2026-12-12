@@ -39,14 +39,14 @@ export const SelectedWork: React.FC = () => {
             MY PROJECTS
           </h2>
           <p className="font-mono-code text-xs sm:text-sm text-[#9CA3AF] uppercase tracking-[0.2em] leading-relaxed max-w-2xl text-center">
-            FROM A MULTI-TENANT BACKEND AND A REAL-TIME VISION PIPELINE TO ML AND ANDROID — WHAT I BUILT AND WHAT I MEASURED.
+            FIVE PROJECTS, NEWEST FIRST. EACH ONE LINKS TO ITS CODE.
           </p>
         </div>
 
         {/* Project Cards with Alternating Layouts */}
         <div className="space-y-8 sm:space-y-12">
           {PROJECTS.map((project, idx) => {
-            const isImageLeft = idx % 2 === 1; // Card 2 has image on left, text on right!
+            const isImageLeft = idx % 2 === 1; // odd cards put the mockup on the left
 
             return (
               <div
@@ -168,7 +168,7 @@ export const SelectedWork: React.FC = () => {
                           data-cursor="project"
                           className="flex items-center gap-2 text-xs font-mono-code uppercase tracking-widest text-[#C8FF00] hover:underline"
                         >
-                          <span>EXPAND SYSTEM ARCHITECTURE</span>
+                          <span>HOW IT WORKS</span>
                           <ArrowUpRight className="w-4 h-4 shrink-0" />
                         </button>
                         <span className="text-[11px] font-mono-code text-[#9CA3AF]/60 uppercase hidden sm:inline">

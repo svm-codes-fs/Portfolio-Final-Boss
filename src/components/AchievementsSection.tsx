@@ -49,7 +49,7 @@ export const AchievementsSection: React.FC = () => {
                       {getIcon(idx)}
                     </div>
                     <span className="font-mono-code text-xs text-[#C8FF00] uppercase tracking-widest font-semibold">
-                      RANK // {ach.number}
+                      {ach.number}
                     </span>
                   </div>
 

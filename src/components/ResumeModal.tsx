@@ -46,7 +46,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#222222] pb-5 mb-8 print:hidden">
           <div className="flex items-center gap-2 font-mono-code text-xs text-[#C8FF00] uppercase tracking-widest">
             <span className="w-2 h-2 rounded-full bg-[#C8FF00] animate-pulse shrink-0" />
-            <span className="truncate">OFFICIAL CV // SHIVAM RAJ</span>
+            <span className="truncate">RESUME · SHIVAM RAJ</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -116,17 +116,17 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           {/* Professional Summary */}
           <div>
             <h2 className="font-mono-code text-xs text-[#C8FF00] uppercase tracking-widest mb-2">
-              // PROFESSIONAL SUMMARY
+              SUMMARY
             </h2>
             <p className="text-xs sm:text-sm text-[#A0A0A0] leading-relaxed">
-              Backend-focused Computer Engineering student (B.E., May 2028) who builds and measures production-style systems: multi-tenant Flask/PostgreSQL APIs, query tuning, background workers and real-time pipelines. Seeking a Summer 2027 SDE internship.
+              Computer Engineering student at Thapar Institute (B.E., graduating May 2028). Most of my work is backend: Flask and PostgreSQL APIs, query tuning, background jobs and real-time pipelines. Looking for a Summer 2027 SDE internship.
             </p>
           </div>
 
           {/* Technical Skills */}
           <div>
             <h2 className="font-mono-code text-xs text-[#C8FF00] uppercase tracking-widest mb-2">
-              // TECHNICAL SKILLS & COMPETENCIES
+              SKILLS
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono-code">
               <div className="p-3 rounded bg-[#141414] border border-[#222222]">
@@ -151,13 +151,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           {/* Experience */}
           <div>
             <h2 className="font-mono-code text-xs text-[#C8FF00] uppercase tracking-widest mb-3">
-              // WORK EXPERIENCE
+              EXPERIENCE
             </h2>
             {EXPERIENCES.map((exp, idx) => (
               <div key={idx} className="p-4 rounded-xl bg-[#141414] border border-[#222222] space-y-2">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <h3 className="text-sm font-bold text-[#F5F5F0] uppercase font-headline">
-                    {exp.role} — {exp.company}
+                    {exp.role}, {exp.company}
                   </h3>
                   <span className="font-mono-code text-xs text-[#C8FF00]">
                     {exp.period} ({exp.locationType})
@@ -178,14 +178,14 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           {/* Key Projects */}
           <div>
             <h2 className="font-mono-code text-xs text-[#C8FF00] uppercase tracking-widest mb-3">
-              // KEY ENGINEERING PROJECTS
+              PROJECTS
             </h2>
             <div className="space-y-3">
               {PROJECTS.slice(0, 3).map((proj) => (
                 <div key={proj.id} className="p-4 rounded-xl bg-[#141414] border border-[#222222] space-y-2">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                     <h3 className="text-sm font-bold text-[#F5F5F0] uppercase font-headline">
-                      {proj.title} — {proj.subtitle}
+                      {proj.title}: {proj.subtitle}
                     </h3>
                     <span className="font-mono-code text-xs text-[#C8FF00]">
                       {proj.category}
@@ -211,7 +211,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
             <div>
               <h2 className="font-mono-code text-xs text-[#C8FF00] uppercase tracking-widest mb-3">
-                // EDUCATION
+                EDUCATION
               </h2>
               <div className="space-y-3 font-mono-code text-xs">
                 {EDUCATIONS.map((edu, eIdx) => (
@@ -226,11 +226,11 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
             <div>
               <h2 className="font-mono-code text-xs text-[#C8FF00] uppercase tracking-widest mb-3">
-                // CERTIFICATIONS & HONORS
+                CERTIFICATIONS & AWARDS
               </h2>
               <div className="space-y-3 font-mono-code text-xs">
                 <div className="border-l-2 border-[#C8FF00] pl-3">
-                  <div className="font-bold text-[#F5F5F0]">Oracle Certified Foundations Associate — Agentic AI</div>
+                  <div className="font-bold text-[#F5F5F0]">Oracle Certified Foundations Associate (Agentic AI)</div>
                   <div className="text-[#A0A0A0]">Credential ID: 330498011AAI26OFA · Aug 2026</div>
                 </div>
                 <div className="border-l-2 border-[#C8FF00] pl-3">
@@ -238,7 +238,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   <div className="text-[#A0A0A0]">Amazon Web Services · Sep 2026</div>
                 </div>
                 <div className="border-l-2 border-[#C8FF00] pl-3">
-                  <div className="font-bold text-[#F5F5F0]">2nd Place — District Level Hackathon</div>
+                  <div className="font-bold text-[#F5F5F0]">2nd Place, District-Level Hackathon</div>
                   <div className="text-[#A0A0A0]">PresentPlus Attendance Management App · 2024</div>
                 </div>
               </div>
@@ -253,10 +253,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               </div>
               <div>
                 <div className="font-headline text-sm font-bold text-[#F5F5F0] uppercase tracking-wide">
-                  ORIGINAL VERIFIED RESUME (.PDF)
+                  RESUME (PDF)
                 </div>
                 <div className="font-mono-code text-[11px] text-[#A0A0A0]">
-                  Official document hosted on Google Drive — ready to download or view.
+                  The same resume as a PDF on Google Drive.
                 </div>
               </div>
             </div>

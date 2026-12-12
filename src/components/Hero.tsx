@@ -242,7 +242,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
         <div className="flex items-center gap-3 text-xs text-[#9CA3AF] max-w-xl">
           <span className="w-2 h-2 rounded-full bg-[#C8FF00] shrink-0 animate-pulse" />
           <p className="leading-normal">
-            Computer Engineering at <span className="text-[#ECE7DE] font-medium">Thapar Institute</span> · Backend-focused: APIs, databases and real-time systems.
+            Computer Engineering at <span className="text-[#ECE7DE] font-medium">Thapar Institute</span> · I mostly build backends: APIs, databases and real-time systems.
           </p>
         </div>
 
