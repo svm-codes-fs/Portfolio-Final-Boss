@@ -156,7 +156,7 @@ export const ProjectMockupVisual: React.FC<ProjectMockupVisualProps> = ({ type }
       { role: 'ADMIN', does: 'Admin dashboard & notifications' },
     ];
     return (
-      <Frame title="PRESENTPLUS · ROLES" badge="JAVA + FIREBASE" footerLeft="TEAM OF 3 · DIPLOMA CAPSTONE" footerRight="2ND PLACE · DISTRICT HACKATHON">
+      <Frame title="PRESENTPLUS · ROLES" badge="JAVA + PHP / MYSQL" footerLeft="TEAM OF 3 · DIPLOMA CAPSTONE" footerRight="2ND PLACE · DISTRICT HACKATHON">
         <div className="flex items-center gap-1.5 text-[10px] text-[#A0A0A0] font-mono-code uppercase tracking-wider pb-2 border-b border-[#222222]">
           <Users className="w-3.5 h-3.5 text-[#C8FF00]" /> One dashboard per role
         </div>

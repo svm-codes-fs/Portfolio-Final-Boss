@@ -141,22 +141,22 @@ export const PROJECTS: Project[] = [
     description: 'Diploma capstone built by a team of three that I led. Students, teachers, HODs and admins each log in to their own dashboard to take or view attendance, handle leave requests, check timetables and send announcements. Won 2nd place at a district-level hackathon.',
     category: 'Diploma Capstone (Team of 3)',
     year: '2024',
-    tags: ['Java', 'Android SDK', 'Firebase Auth', 'Cloud Firestore', 'Firebase Storage'],
+    tags: ['Java', 'Android SDK', 'Volley / Retrofit', 'PHP', 'MySQL'],
     role: 'Team Lead',
     featuredAward: '2ND PLACE, DISTRICT-LEVEL HACKATHON',
     featuredAwardYear: '2024',
     highlights: [
       'Led a 3-person team building a role-based Android app (student, teacher, HOD, admin), each with its own dashboard',
       'Covered daily attendance, attendance records, leave applications and approvals, timetables, academic calendar and announcements, organised by department and year',
-      'Used Firebase Authentication for sign-in and Cloud Firestore and Firebase Storage for app data',
+      'The app calls PHP endpoints backed by MySQL for login, registration, OTP verification and leave requests',
       'Won 2nd place at a district-level, multi-college hackathon'
     ],
-    architectureOverview: 'Android app in Java (Activities per role and feature) → Firebase Authentication → Cloud Firestore + Firebase Storage.',
+    architectureOverview: 'Android app in Java (Activities per role and feature) → HTTP via Volley / Retrofit → PHP endpoints → MySQL.',
     metrics: [
       { label: 'Roles', value: '4' },
       { label: 'Hackathon', value: '2nd Place' },
       { label: 'Team Size', value: '3' },
-      { label: 'Backend', value: 'Firebase' }
+      { label: 'Backend', value: 'PHP + MySQL' }
     ],
     githubUrl: 'https://github.com/svm-codes-fs/svm-codes-fs-PresentPlus',
     liveUrl: 'https://github.com/svm-codes-fs/svm-codes-fs-PresentPlus',
@@ -200,7 +200,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     context: 'MULTI-COLLEGE HACKATHON',
     subcontext: 'PROJECT: PRESENTPLUS (ANDROID ATTENDANCE APP)',
     year: '2024',
-    description: '2nd place at a district-level hackathon with teams from several colleges. We built PresentPlus, a role-based Android attendance app in Java and Firebase. I led the team of three.',
+    description: '2nd place at a district-level hackathon with teams from several colleges. We built PresentPlus, a role-based Android attendance app in Java. I led the team of three.',
     tags: ['Hackathon', 'Android', 'Team Lead']
   },
   {
