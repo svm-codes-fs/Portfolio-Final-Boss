@@ -230,6 +230,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               </h2>
               <div className="space-y-3 font-mono-code text-xs">
                 <div className="border-l-2 border-[#C8FF00] pl-3">
+                  <div className="font-bold text-[#F5F5F0]">Merit Scholarship of ₹3,12,000</div>
+                  <div className="text-[#A0A0A0]">Thapar Institute, awarded on lateral-entry admission</div>
+                </div>
+                <div className="border-l-2 border-[#C8FF00] pl-3">
                   <div className="font-bold text-[#F5F5F0]">Oracle Certified Foundations Associate (Agentic AI)</div>
                   <div className="text-[#A0A0A0]">Credential ID: 330498011AAI26OFA · Aug 2026</div>
                 </div>
